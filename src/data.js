@@ -83,9 +83,9 @@ export const projects = [
   {
     id: "geomaster",
     title: "GeoMaster",
-    type: "Quiz game project",
+    type: "SoCIT Bootcamp - 2022",
     summary:
-      "A geography and earth-science quiz game with difficulty levels, guest play, and a leaderboard. It runs locally with Flask.",
+      "I made this geography and earth-science quiz game for our SoCIT Bootcamp in 2022, back when I was in senior high school. It has difficulty levels, guest play, and a leaderboard.",
     tags: ["Python", "Flask", "SQLite"],
     repo: "https://github.com/vince121704/GeoMaster",
   },
