@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GeoMaster</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <a href="../../..">← Back to portfolio</a>
+        <p class="eyebrow">SoCIT Bootcamp - 2022</p>
+        <h1>GeoMaster</h1>
+        <p>A little geography. A little earth science. How much do you remember?</p>
+      </header>
+      <section id="menu" aria-labelledby="menu-title">
+        <h2 id="menu-title">Enter GeoMaster!</h2>
+        <p>I made this with my group during our SoCIT Bootcamp in senior high school in 2022. This is the playable browser version of our Flask quiz game.</p>
+        <form id="setup">
+          <label for="player">Your name (optional)</label>
+          <input id="player" maxlength="24" placeholder="Guest" autocomplete="nickname" />
+          <fieldset>
+            <legend>Choose your difficulty</legend>
+            <label><input type="radio" name="difficulty" value="Easy" checked /> Easy</label>
+            <label><input type="radio" name="difficulty" value="Medium" /> Medium</label>
+            <label><input type="radio" name="difficulty" value="Hard" /> Hard</label>
+          </fieldset>
+          <label class="timer-option"><input id="timed" type="checkbox" /> Challenge mode - 20 seconds for all five questions</label>
+          <p>Pick one answer for each of the five questions, then submit to see your score.</p>
+          <button id="start" disabled>Loading questions…</button>
+          <p id="load-status" role="status"></p>
+        </form>
+      </section>
+      <section id="game" hidden aria-labelledby="game-title">
+        <h2 id="game-title" tabindex="-1">Your quiz</h2>
+        <p id="timer" role="timer"></p>
+        <form id="quiz"></form>
+        <button id="quit" class="secondary">Back to menu</button>
+      </section>
+      <section id="result" hidden aria-labelledby="result-title">
+        <h2 id="result-title" tabindex="-1">Your result</h2>
+        <p id="score" class="score"></p>
+        <p id="save-status" role="status"></p>
+        <div id="review"></div>
+        <button id="again">Play again</button>
+      </section>
+      <section aria-labelledby="scores-title">
+        <h2 id="scores-title">Scores on this device</h2>
+        <p>These scores stay in this browser. They are not a shared online leaderboard.</p>
+        <ol id="scores"></ol>
+        <button id="clear" class="secondary">Clear saved scores</button>
+      </section>
+      <footer>
+        <p>Original project by Ryan Elijah S. Luar, Isaac Angelo D. Estabillo, and Vince Andrew R. Lacuesta.</p>
+        <a href="https://github.com/vince121704/GeoMaster" target="_blank" rel="noreferrer">Original Flask source</a>
+      </footer>
+    </main>
+  </body>
+</html>

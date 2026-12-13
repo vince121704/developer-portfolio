@@ -7,10 +7,10 @@
   "captures": [
     {
       "id": "geomaster",
-      "url": "http://127.0.0.1:5051/guest_start",
+      "url": "https://vince121704.github.io/vxnceportfolio/activities/geomaster/index.html",
       "repo": "https://github.com/vince121704/GeoMaster",
-      "note": "Actual local Flask preview. The original repository font is loaded for the screenshot. No public backend is hosted.",
-      "title": "Geomaster! Discover the World one Question at a Time!"
+      "note": "Actual browser version preview using the original question bank and font. Scores are saved on the device.",
+      "title": "GeoMaster"
     },
     {
       "id": "iotsysm",

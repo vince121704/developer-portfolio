@@ -85,9 +85,10 @@ export const projects = [
     title: "GeoMaster",
     type: "SoCIT Bootcamp - 2022",
     summary:
-      "I made this geography and earth-science quiz game for our SoCIT Bootcamp in 2022, back when I was in senior high school. It has difficulty levels, guest play, and a leaderboard.",
+      "I made this geography and earth-science quiz game with my group for our SoCIT Bootcamp in 2022, back when I was in senior high school. Try the browser version with difficulty levels and scores saved on your device.",
     tags: ["Python", "Flask", "SQLite"],
     repo: "https://github.com/vince121704/GeoMaster",
+    live: `${import.meta.env.BASE_URL}activities/geomaster/index.html`,
   },
   {
     id: "iotsysm",
