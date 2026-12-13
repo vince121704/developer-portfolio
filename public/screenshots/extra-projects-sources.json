@@ -1,0 +1,23 @@
+{
+  "capturedAt": "2026-12-13T19:22:51.708Z",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "captures": [
+    {
+      "id": "geomaster",
+      "url": "http://127.0.0.1:5051/guest_start",
+      "repo": "https://github.com/vince121704/GeoMaster",
+      "note": "Actual local Flask preview. The original repository font is loaded for the screenshot. No public backend is hosted.",
+      "title": "Geomaster! Discover the World one Question at a Time!"
+    },
+    {
+      "id": "iotsysm",
+      "url": "https://vince121704.github.io/iotsysm/",
+      "repo": "https://github.com/vince121704/iotsysm",
+      "note": "Actual public SmartFarm Pro dashboard.",
+      "title": "React App"
+    }
+  ]
+}

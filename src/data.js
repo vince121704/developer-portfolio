@@ -80,16 +80,23 @@ export const projects = [
     live: `${import.meta.env.BASE_URL}activities/activity-5/index.html`,
     repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-5",
   },
-{
-  "id": "geomaster",
-  "title": "GeoMaster",
-  "type": "Quiz game project",
-  "summary": "A geography and earth-science quiz game with difficulty levels, guest play, and a leaderboard. It runs locally with Flask.",
-  "tags": [
-    "Python",
-    "Flask",
-    "SQLite"
-  ],
-  "repo": "https://github.com/vince121704/GeoMaster"
-},
+  {
+    id: "geomaster",
+    title: "GeoMaster",
+    type: "Quiz game project",
+    summary:
+      "A geography and earth-science quiz game with difficulty levels, guest play, and a leaderboard. It runs locally with Flask.",
+    tags: ["Python", "Flask", "SQLite"],
+    repo: "https://github.com/vince121704/GeoMaster",
+  },
+  {
+    id: "iotsysm",
+    title: "ByteMe Smart Farm",
+    type: "IoT systems - iotsysm",
+    summary:
+      "A farm-monitoring dashboard for viewing sensor readings and checking which field nodes are online.",
+    tags: ["React", "JavaScript", "IoT"],
+    repo: "https://github.com/vince121704/iotsysm",
+    live: "https://vince121704.github.io/iotsysm/",
+  },
 ];
