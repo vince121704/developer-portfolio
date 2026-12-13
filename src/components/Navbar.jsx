@@ -4,7 +4,7 @@ const links = [
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
-export default function Navbar({ theme, onToggleTheme }) {
+export default function Navbar() {
   const [open, setOpen] = useState(false);
   return (
     <header className="site-header">
@@ -24,13 +24,6 @@ export default function Navbar({ theme, onToggleTheme }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <button
-            className="icon-button theme-button"
-            onClick={onToggleTheme}
-            aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-          >
-            {theme === "light" ? "Dark mode" : "Light mode"}
-          </button>
           <button
             className="icon-button menu-button"
             aria-label={open ? "Close menu" : "Open menu"}

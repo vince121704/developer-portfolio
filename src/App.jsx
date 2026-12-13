@@ -22,14 +22,14 @@ export default function App() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <Navbar
-        theme={theme}
-        onToggleTheme={() =>
-          setTheme((t) => (t === "light" ? "dark" : "light"))
-        }
-      />
+      <Navbar />
       <main id="main">
-        <Hero />
+        <Hero
+          theme={theme}
+          onToggleTheme={() =>
+            setTheme((t) => (t === "light" ? "dark" : "light"))
+          }
+        />
         <Projects />
         <About />
         <Contact />
