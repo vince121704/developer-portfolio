@@ -75,4 +75,4 @@ On wider screens, each project has its screenshot beside its description. At wid
 
 ## Vite configuration
 
-`vite.config.js` includes the React and Tailwind plugins. Its `base` value is `/developer-portfolio/`, which gives the generated asset URLs the correct prefix for the repository's GitHub Pages address.
+`vite.config.js` includes the React and Tailwind plugins. Its `base` value is `/vxnceportfolio/`, which gives the generated asset URLs the correct prefix for the repository's GitHub Pages address.

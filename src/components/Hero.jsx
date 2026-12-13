@@ -5,7 +5,7 @@ export default function Hero() {
       <svg className="hero-star" viewBox="0 0 48 48" aria-hidden="true">
         <path d="M24 2 29 19 46 24 29 29 24 46 19 29 2 24 19 19Z" />
       </svg>
-      <h1>Hi, I’m Vince.</h1>
+      <h1>hello, my name is vince!</h1>
       <p>
         My name is Vince Andrew Lacuesta. I’m from section IT251, and this is my
         portfolio for Web Programming. I’m a SoCIT (School of Computing and

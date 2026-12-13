@@ -9,3 +9,5 @@ Dark palette: background #1d2536, surface #273247, text #f0eade, secondary #bfc7
 Layout: 1040px maximum width, one project per row with a 350px screenshot on desktop, stacked below 700px. The small four-point star in Hero is authored SVG geometry, not a game logo. No background images, particle effects, animations, or duplicated featured project.
 
 Keep dark as the default and persist the user's optional light preference for the rubric. Search and mobile navigation provide the two extra interactions. Contact remains direct email, GitHub, and LinkedIn links. Preserve visible focus and real project screenshots.
+
+The current greeting is hello, my name is vince! No character PNGs or regional portrait strip are included, following the user’s cancellation.

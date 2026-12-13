@@ -38,7 +38,7 @@ export const projects = [
       "A short page about my weekend. This was my first activity using HTML and inline CSS.",
     tags: ["HTML", "CSS"],
     live: `${import.meta.env.BASE_URL}activities/activity-1/index.html`,
-    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-1",
+    repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-1",
   },
   {
     id: "activity-2",
@@ -48,7 +48,7 @@ export const projects = [
       "A personal site with three pages: my profile, skills, and contact information.",
     tags: ["HTML", "CSS"],
     live: `${import.meta.env.BASE_URL}activities/activity-2/index.html`,
-    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-2",
+    repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-2",
   },
   {
     id: "activity-3",
@@ -58,7 +58,7 @@ export const projects = [
       "A blog about rhythm games with ten posts. I used CSS Grid and made the layout adjust for phones.",
     tags: ["HTML", "CSS"],
     live: `${import.meta.env.BASE_URL}activities/activity-3/index.html`,
-    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-3",
+    repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-3",
   },
   {
     id: "activity-4",
@@ -68,7 +68,7 @@ export const projects = [
       "Give & Take using Bootstrap. It has tutor listings, booking screens, and dashboards with demo data.",
     tags: ["HTML", "CSS", "JavaScript", "Bootstrap"],
     live: `${import.meta.env.BASE_URL}activities/activity-4/index.html`,
-    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-4",
+    repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-4",
   },
   {
     id: "activity-5",
@@ -78,6 +78,6 @@ export const projects = [
       "A small expense tracker. You can add expenses, search and filter the list, and save entries in your browser.",
     tags: ["HTML", "CSS", "JavaScript"],
     live: `${import.meta.env.BASE_URL}activities/activity-5/index.html`,
-    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-5",
+    repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-5",
   },
 ];

@@ -2,7 +2,7 @@ import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
 
 const browser = await chromium.launch({ channel: "msedge" });
-const root = "https://vince121704.github.io/developer-portfolio/";
+const root = "https://vince121704.github.io/vxnceportfolio/";
 const projects = [
   {
     id: "give-take-react",

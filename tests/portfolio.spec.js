@@ -5,6 +5,7 @@ test("requested activities and navigation branding are present", async ({
   baseURL,
 }) => {
   await page.goto("");
+  await expect(page).toHaveTitle("My Developer Portfolio");
   expect(
     await page.evaluate(
       async () => (await document.fonts.load("16px Genshin")).length,
@@ -45,7 +46,7 @@ test("search and persistent theme work", async ({ page }) => {
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "Hi, I’m Vince." }),
+    page.getByRole("heading", { name: "hello, my name is vince!" }),
   ).toBeVisible();
   await expect(page.locator(".project-row")).toHaveCount(6);
   await page.getByRole("searchbox").fill("Bootstrap");

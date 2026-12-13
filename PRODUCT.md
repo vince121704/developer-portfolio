@@ -21,3 +21,6 @@ Optional project details were removed to simplify the page. Search and the mobil
 
 ## Current visual direction
 The latest user request supersedes the earlier plain Arial design: use a simple Genshin-inspired navy/gold interface and Genshin’s font. Preserve the school-project scope and all prior content/removal decisions. Commit history should be consolidated with accurate descriptions and actual dates, with a local backup before rewriting main.
+
+## Site identity
+Repository: vince121704/vxnceportfolio. Browser title: My Developer Portfolio. Greeting: hello, my name is vince! The user cancelled the character PNG additions; retain the Genshin font and colors without character images.
