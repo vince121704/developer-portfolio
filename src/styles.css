@@ -915,3 +915,26 @@ dd {
 .project-copy .project-type {
   margin-bottom: 12px;
 }
+.activity-art-title {
+  white-space: pre-line;
+}
+.art-activity-1 {
+  background: #e9decb;
+  color: #4b4032;
+}
+.art-activity-2 {
+  background: #d7e5df;
+  color: #284e40;
+}
+.art-activity-3 {
+  background: #dddbea;
+  color: #413c5b;
+}
+.art-activity-4 {
+  background: #d5e0ed;
+  color: #263f61;
+}
+.art-activity-5 {
+  background: #ecd5e2;
+  color: #65354e;
+}

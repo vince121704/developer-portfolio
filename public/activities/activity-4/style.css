@@ -1,0 +1,954 @@
+/* ==========================================================
+   Give & Take - Student Tutoring Website
+   Asia Pacific College (APC)
+   style.css - Simple & Minimal Modern Stylesheet
+   
+   APC Color Palette Retained:
+   --apc-dark-blue : #0B3A6E  (primary headers, brand accent)
+   --apc-mid-blue  : #123E73  (subtitles, primary buttons)
+   --apc-link-blue : #1E5AA8  (hover states, active accents)
+   --apc-gold      : #D4AF37  (star ratings, highlight accents)
+   --apc-bg        : #F8FAFC  (clean neutral page background)
+   --apc-card-bg   : #FFFFFF  (solid clean card background)
+   --apc-border    : #E2E8F0  (subtle dividers and borders)
+   --apc-text      : #1E293B  (high-contrast body text)
+   --apc-muted     : #64748B  (secondary text)
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+    --apc-dark-blue: #0B3A6E;
+    --apc-mid-blue: #123E73;
+    --apc-link-blue: #1E5AA8;
+    --apc-gold: #D4AF37;
+    --apc-bg: #F8FAFC;
+    --apc-card-bg: #FFFFFF;
+    --apc-border: #E2E8F0;
+    --apc-text: #1E293B;
+    --apc-muted: #64748B;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Global Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    background-color: var(--apc-bg);
+    color: var(--apc-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Links --- */
+a {
+    color: var(--apc-link-blue);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.15s ease;
+}
+
+a:hover {
+    color: var(--apc-dark-blue);
+    text-decoration: underline;
+}
+
+/* --- Header --- */
+#site-header {
+    background-color: var(--apc-dark-blue);
+    color: #ffffff;
+    padding: 16px 28px;
+    border-bottom: 3px solid var(--apc-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#site-header .header-left {
+    display: flex;
+    flex-direction: column;
+}
+
+#site-header .school-name {
+    font-size: 11px;
+    color: var(--apc-gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+#site-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+    margin: 0;
+}
+
+#site-header .tagline {
+    font-size: 13px;
+    color: #CBD5E1;
+    margin-top: 2px;
+}
+
+#site-header .header-logo {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+}
+
+/* --- Navigation Bar --- */
+#navbar {
+    background-color: var(--apc-mid-blue);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0 20px;
+}
+
+#navbar ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+#navbar ul li a {
+    display: block;
+    padding: 12px 16px;
+    color: #E2E8F0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s ease;
+}
+
+#navbar ul li a:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.06);
+    text-decoration: none;
+}
+
+#navbar ul li a.active {
+    color: var(--apc-gold);
+    font-weight: 600;
+    border-bottom: 2px solid var(--apc-gold);
+    background-color: rgba(0, 0, 0, 0.15);
+}
+
+#navbar ul li#nav-logout {
+    margin-left: auto;
+}
+
+#navbar ul li#nav-logout a {
+    color: #FECACA;
+    font-weight: 600;
+}
+
+#navbar ul li#nav-logout a:hover {
+    background-color: #991B1B;
+    color: #ffffff;
+}
+
+/* Notice Bar */
+#notice-bar {
+    background-color: #EFF6FF;
+    border-bottom: 1px solid #BFDBFE;
+    color: var(--apc-mid-blue);
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 24px;
+    text-align: center;
+}
+
+/* Authentication pages */
+.auth-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: #0b3a6e url('Asia-Pacific-College.jpg') no-repeat center center;
+    background-size: cover;
+    overflow: hidden;
+}
+
+.auth-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(11, 58, 110, 0.35);
+    /* Subtle dark blue tint over background */
+    z-index: 1;
+}
+
+.login-box,
+.signup-box {
+    position: relative;
+    z-index: 2;
+    background-color: #FFFFFF;
+    border: 1px solid var(--apc-border);
+    border-radius: var(--radius-md);
+    padding: 32px 36px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.login-box h1,
+.signup-box h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--apc-dark-blue);
+    margin-bottom: 4px;
+}
+
+.login-box .subtitle,
+.signup-box .subtitle {
+    font-size: 13px;
+    color: var(--apc-muted);
+    margin-bottom: 24px;
+}
+
+.login-box button,
+.signup-box button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.login-box .bottom-links,
+.signup-box .bottom-links {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--apc-muted);
+}
+
+/* --- Main Layout Container --- */
+#main-content {
+    max-width: 1100px;
+    margin: 28px auto;
+    padding: 0 20px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+/* Headings */
+h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--apc-dark-blue);
+    border-bottom: 1px solid var(--apc-border);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 18px;
+    background-color: var(--apc-gold);
+    border-radius: 2px;
+}
+
+h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--apc-mid-blue);
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-bottom: 12px;
+    color: var(--apc-text);
+}
+
+/* --- Buttons & Inputs --- */
+button,
+.btn {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    background-color: var(--apc-mid-blue);
+    color: #ffffff;
+    border: 1px solid var(--apc-dark-blue);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--apc-link-blue);
+    border-color: var(--apc-mid-blue);
+    text-decoration: none;
+}
+
+button.btn-secondary {
+    background-color: #FFFFFF;
+    color: var(--apc-text);
+    border: 1px solid var(--apc-border);
+}
+
+button.btn-secondary:hover {
+    background-color: #F1F5F9;
+    border-color: #CBD5E1;
+}
+
+button.btn-danger {
+    background-color: #DC2626;
+    border-color: #B91C1C;
+    color: #FFFFFF;
+}
+
+button.btn-danger:hover {
+    background-color: #B91C1C;
+}
+
+button.btn-small {
+    font-size: 13px;
+    padding: 5px 10px;
+}
+
+/* Forms */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--apc-text);
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--apc-text);
+    background-color: #FFFFFF;
+    border: 1px solid var(--apc-border);
+    border-radius: var(--radius-sm);
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--apc-link-blue);
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.form-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+/* Tables & Lists */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: var(--apc-card-bg);
+    border: 1px solid var(--apc-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+th,
+td {
+    padding: 10px 14px;
+    text-align: left;
+
+}
+
+/* Tutor results */
+.tutor-card {
+    border: 1px solid #EAEAEA;
+    border-left: 4px solid #0B3A6E;
+    /* APC Dark Blue left accent */
+    padding: 12px;
+    margin-bottom: 12px;
+    background-color: #ffffff;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.tutor-card img {
+    width: 70px;
+    height: 70px;
+    border: 1px solid #EAEAEA;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.tutor-card-info {
+    flex: 1;
+}
+
+.tutor-card-info strong {
+    font-size: 16px;
+    color: #0B3A6E;
+    /* APC Dark Blue for tutor name */
+}
+
+.tutor-card-info p {
+    margin: 3px 0;
+    font-size: 13px;
+    color: #333333;
+}
+
+.tutor-card-info em {
+    color: #1E5AA8;
+    /* APC Accent Blue for school name in italic */
+}
+
+.tutor-card-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: flex-end;
+}
+
+/* ==========================================================
+   PROFILE PICTURE PLACEHOLDER
+   ========================================================== */
+.profile-pic {
+    width: 100px;
+    height: 100px;
+    border: 2px solid #EAEAEA;
+    background-color: #F5F5F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: #666666;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================
+   MESSAGES PAGE
+   Unread messages highlighted with a light APC blue tint.
+   ========================================================== */
+#messages-list {
+    list-style: none;
+    padding: 0;
+}
+
+#messages-list li {
+    border: 1px solid #EAEAEA;
+    padding: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    background-color: #F5F5F5;
+    color: #333333;
+}
+
+#messages-list li:hover {
+    background-color: #EAEAEA;
+    border-color: #123E73;
+}
+
+/* Unread message threads get a blue-tinted background */
+#messages-list li.unread {
+    font-weight: bold;
+    background-color: #e8f0f9;
+    /* Light APC blue tint */
+    border-color: #1E5AA8;
+    border-left: 4px solid #1E5AA8;
+}
+
+#chat-window {
+    border: 1px solid #EAEAEA;
+    padding: 10px;
+    min-height: 200px;
+    margin-bottom: 10px;
+    background-color: #ffffff;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.chat-msg {
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333333;
+}
+
+.chat-msg .sender {
+    font-weight: bold;
+    color: #0B3A6E;
+    /* APC Dark Blue for sender name */
+}
+
+/* Your own messages are right-aligned in APC Mid Blue */
+.chat-msg.mine {
+    text-align: right;
+    color: #1E5AA8;
+}
+
+.chat-msg.mine .sender {
+    color: #1E5AA8;
+}
+
+/* ==========================================================
+   STARS — APC Gold color for ratings
+   ========================================================== */
+.stars {
+    color: #D4AF37;
+    /* APC Gold */
+    font-size: 14px;
+}
+
+/* ==========================================================
+   NOTICE BAR
+   Uses a soft APC blue tint instead of yellow.
+   ========================================================== */
+#notice-bar {
+    background-color: #e8f0f9;
+    /* Light APC blue tint */
+    border: 1px solid #1E5AA8;
+    border-left: 5px solid #D4AF37;
+    /* APC Gold left accent */
+    padding: 8px 15px;
+    font-size: 13px;
+    margin-bottom: 0;
+    color: #123E73;
+}
+
+/* ==========================================================
+   FOOTER
+   APC Dark Blue background to match the header.
+   ========================================================== */
+#site-footer {
+    border-top: 4px solid #D4AF37;
+    /* APC Gold top accent line */
+    background-color: #0B3A6E;
+    /* APC Dark Blue */
+    padding: 14px 20px;
+    text-align: center;
+    font-size: 12px;
+    color: #b8cce0;
+    /* Light blue-gray text */
+    margin-top: 30px;
+}
+
+#site-footer a {
+    color: #D4AF37;
+    /* APC Gold links in footer */
+}
+
+/* ==========================================================
+   HELPER / UTILITY CLASSES
+   ========================================================== */
+.hidden {
+    display: none;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+/* Horizontal separator line using APC border gray */
+hr.divider {
+    border: none;
+    border-top: 1px solid #EAEAEA;
+    margin: 15px 0;
+}
+
+/* Simple two-column layout */
+.two-col {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.two-col .col-left {
+    flex: 0 0 180px;
+}
+
+.two-col .col-right {
+    flex: 1;
+}
+
+/* Responsive: stack columns on small screens */
+@media (max-width: 600px) {
+    .two-col {
+        flex-direction: column;
+    }
+
+    .tutor-card {
+        flex-direction: column;
+    }
+
+    #navbar ul {
+        flex-direction: column;
+    }
+}
+
+.auth-logo {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+}
+
+.header-logo,
+.auth-logo {
+    object-fit: contain;
+    clip-path: circle(46% at center);
+}
+
+#main-navigation > ul {
+    width: 100%;
+}
+
+#site-header {
+    padding: 20px max(20px, calc((100% - 1060px) / 2));
+}
+
+#site-header h1 {
+    font-size: clamp(25px, 4vw, 34px);
+}
+
+#navbar .navbar-toggler {
+    padding: 5px 10px;
+    color: white;
+    border-color: #8ea8c4;
+}
+
+@media (min-width: 768px) {
+    #navbar .navbar-toggler { display: none; }
+}
+
+@media (max-width: 767px) {
+    #navbar { padding-block: 8px; }
+    #main-navigation > ul { display: block; }
+    #main-navigation a { padding: 10px 4px; }
+}
+
+#main-content > .page-section {
+    padding: clamp(16px, 4vw, 34px);
+    background: var(--apc-card-bg);
+    border: 1px solid var(--apc-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+#main-content h2 {
+    font-size: clamp(21px, 4vw, 28px);
+}
+
+.filter-card {
+    padding: 16px;
+    background: #f5f8fc;
+    border-color: var(--apc-border);
+}
+
+.filter-card h4 {
+    font-size: 16px;
+    margin: 0 0 12px;
+}
+
+.accordion {
+    --bs-accordion-active-bg: #e8f0f9;
+    --bs-accordion-active-color: var(--apc-dark-blue);
+    --bs-accordion-border-color: var(--apc-border);
+}
+
+.accordion-header {
+    margin: 0;
+}
+
+.accordion-header .accordion-button {
+    justify-content: flex-start;
+    background: #f5f8fc;
+    color: var(--apc-dark-blue);
+    border: 0;
+}
+
+.btn.btn-outline-primary {
+    color: var(--apc-dark-blue);
+    background: white;
+}
+
+.btn.btn-outline-primary:hover {
+    background: #e8f0f9;
+}
+
+.login-box,
+.signup-box {
+    padding: clamp(20px, 5vw, 36px);
+}
+
+.auth-wrapper::before {
+    background: linear-gradient(125deg, #06264a80, #06264a26);
+}
+
+.auth-wrapper .form-group select.form-select {
+    padding-right: 36px;
+}
+
+.auth-wrapper .form-control:focus,
+.filter-card .form-control:focus,
+.filter-card .form-select:focus {
+    border-color: var(--apc-link-blue);
+    box-shadow: 0 0 0 3px #1e5aa82e;
+}
+
+.home-hero {
+    display: flex;
+    align-items: end;
+    min-height: 310px;
+    padding: clamp(22px, 5vw, 48px);
+    border-radius: var(--radius-md);
+    background: linear-gradient(90deg, #071e38 0%, #071e38e8 42%, #071e3850 100%),
+        #123e73 url("Asia-Pacific-College.jpg") center 43% / cover no-repeat;
+}
+
+.home-hero-content {
+    max-width: 460px;
+}
+
+#main-content .home-hero h2 {
+    display: block;
+    margin-bottom: 12px;
+    padding: 0;
+    border: 0;
+    color: white;
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.07;
+}
+
+.home-hero h2::before,
+.showcase-page h2::before {
+    display: none;
+}
+
+.home-hero p {
+    color: #edf4ff;
+    margin-bottom: 22px;
+}
+
+.home-hero .btn-primary {
+    background: #f0cc55;
+    border-color: #f0cc55;
+    color: #102946;
+}
+
+.home-hero .btn-primary:hover {
+    background: #ffe18b;
+    border-color: #ffe18b;
+}
+
+.showcase-nav {
+    background: var(--apc-dark-blue);
+    border-bottom: 3px solid var(--apc-gold);
+}
+
+.showcase-content h1 {
+    color: var(--apc-dark-blue);
+}
+
+.showcase-card {
+    border-color: var(--apc-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.showcase-page .accordion-header,
+.showcase-page .card-title {
+    margin-bottom: 0;
+    padding: 0;
+    border: 0;
+}
+
+.showcase-page .card-title {
+    margin-bottom: 10px;
+}
+
+.showcase-page .accordion-header {
+    display: block;
+}
+
+/* Shared interaction and responsive refinements */
+::selection {
+    color: #102946;
+    background: #ffe18b;
+}
+
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid #2465aa;
+    outline-offset: 3px;
+}
+
+:is(#navbar, .showcase-nav, .home-hero) :is(a, button):focus-visible {
+    outline-color: #ffe18b;
+}
+
+#notice-bar {
+    border: 0;
+    border-bottom: 1px solid #cbdced;
+    background: #eef4fa;
+    color: #24486e;
+}
+
+.home-hero-content > p {
+    max-width: 43ch;
+    font-size: 1rem;
+}
+
+#page-home .divider {
+    margin-block: clamp(22px, 4vw, 34px);
+}
+
+#main-content > .page-section,
+.showcase-card {
+    box-shadow: none;
+}
+
+.table-responsive {
+    scrollbar-color: #a9bed3 #f0f5fa;
+}
+
+table {
+    font-variant-numeric: tabular-nums;
+}
+
+.tutor-card-info,
+.chat-msg,
+.showcase-card .card-body {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.auth-wrapper input::placeholder,
+.filter-card input::placeholder {
+    color: #5e6c80;
+    opacity: 1;
+}
+
+#tutors-results .tutor-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid var(--apc-border);
+    border-radius: var(--radius-md);
+}
+
+#tutors-results .profile-pic {
+    margin: 0;
+    border-radius: 10px;
+}
+
+#tutors-results .tutor-card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tutor-results-count {
+    color: #485f79;
+    font-weight: 600;
+}
+
+@media (max-width: 767px) {
+    #tutors-results .tutor-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+    }
+
+    #tutors-results .tutor-card-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 575px) {
+    #main-content {
+        margin-top: 16px;
+        padding-inline: 12px;
+    }
+
+    .home-hero {
+        min-height: 280px;
+        background-position: center, 59% center;
+    }
+
+    .home-hero .btn,
+    .showcase-content .btn,
+    .auth-wrapper .btn {
+        min-height: 44px;
+    }
+
+    .tutor-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+}

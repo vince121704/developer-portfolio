@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Give &amp; Take - APC</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="auth-wrapper auth-signup">
+        <div class="signup-box card">
+            <img class="auth-logo" src="nu-apc-cons-logo.png" alt="Asia Pacific College seal">
+            <h1>Create your account</h1>
+            <p class="subtitle">Create your APC Student Tutoring Account</p>
+
+        <form onsubmit="handleSignupSubmit(); return false;">
+            <div class="form-group">
+                <label for="signup-firstname">First Name</label>
+                <input class="form-control" type="text" id="signup-firstname" autocomplete="given-name" placeholder="First Name">
+            </div>
+            <div class="form-group">
+                <label for="signup-lastname">Last Name</label>
+                <input class="form-control" type="text" id="signup-lastname" autocomplete="family-name" placeholder="Last Name">
+            </div>
+            <div class="form-group">
+                <label for="signup-email">Email Address</label>
+                <input class="form-control" type="email" id="signup-email" autocomplete="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label for="signup-password">Password</label>
+                <input class="form-control" type="password" id="signup-password" autocomplete="new-password" placeholder="At least 6 characters">
+            </div>
+            <div class="form-group">
+                <label for="signup-password2">Confirm Password</label>
+                <input class="form-control" type="password" id="signup-password2" autocomplete="new-password" placeholder="Re-type password">
+            </div>
+            <div class="form-group">
+                <label for="signup-role">I am registering as a:</label>
+                <select class="form-select" id="signup-role">
+                    <option value="">-- Choose Role --</option>
+                    <option value="Student">Student (Searching for Tutors)</option>
+                    <option value="Tutor">Tutor (Offering Tutoring Services)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="signup-school">APC School / Department</label>
+                <select class="form-select" id="signup-school">
+                    <!-- Populated by JS -->
+                </select>
+            </div>
+
+            <div id="signup-msg" class="msg-error" style="display:none;"></div>
+
+            <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <div class="bottom-links">
+            Already have an account? <a href="login.html">Login</a>
+        </div>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+    <script>
+        // Populate school dropdown on load
+        window.addEventListener("DOMContentLoaded", function() {
+            var signupSchool = document.getElementById("signup-school");
+            if (signupSchool) {
+                signupSchool.innerHTML = '<option value="">-- Select School --</option>';
+                for (var i = 0; i < schools.length; i++) {
+                    var opt = document.createElement("option");
+                    opt.value = schools[i];
+                    opt.textContent = schools[i];
+                    signupSchool.appendChild(opt);
+                }
+            }
+        });
+
+        function handleSignupSubmit() {
+            var firstName = document.getElementById("signup-firstname").value.trim();
+            var lastName = document.getElementById("signup-lastname").value.trim();
+            var email = document.getElementById("signup-email").value.trim();
+            var password = document.getElementById("signup-password").value;
+            var password2 = document.getElementById("signup-password2").value;
+            var role = document.getElementById("signup-role").value;
+            var school = document.getElementById("signup-school").value;
+
+            clearMessage("signup-msg");
+
+            if (!firstName || !lastName || !email || !password || !password2 || !role || !school) {
+                showMessage("signup-msg", "Please fill in all fields.", "error"); return;
+            }
+            if (email.indexOf("@") === -1 || email.indexOf(".") === -1) {
+                showMessage("signup-msg", "Please enter a valid email address.", "error"); return;
+            }
+            if (password !== password2) {
+                showMessage("signup-msg", "Passwords do not match.", "error"); return;
+            }
+            if (password.length < 6) {
+                showMessage("signup-msg", "Password must be at least 6 characters.", "error"); return;
+            }
+
+            for (var i = 0; i < registeredUsers.length; i++) {
+                if (registeredUsers[i].email === email) {
+                    showMessage("signup-msg", "This email is already registered.", "error"); return;
+                }
+            }
+
+            var newUser = {
+                firstName: firstName, lastName: lastName,
+                email: email, password: password,
+                role: role, school: school,
+                subjectsOffered: [], rate: 0, bio: "", availability: ""
+            };
+            registeredUsers.push(newUser);
+            saveUsers();
+
+            currentUser = newUser;
+            saveCurrentUser();
+
+            showMessage("signup-msg", "Account created! Redirecting...", "success");
+            setTimeout(function() { window.location.href = "index.html"; }, 1000);
+        }
+    </script>
+</body>
+</html>

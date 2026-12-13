@@ -10,8 +10,8 @@ export default function Navbar({ theme, onToggleTheme }) {
   return (
     <header className="site-header">
       <div className="shell flex items-center justify-between gap-4">
-        <a href="#" className="wordmark" aria-label="Vince home">
-          vince<span>.</span>
+        <a href="#" className="wordmark" aria-label="vxnce home">
+          vxnce<span>.</span>
         </a>
         <nav
           aria-label="Main navigation"

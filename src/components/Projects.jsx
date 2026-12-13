@@ -25,26 +25,10 @@ function Project({ project }) {
             </strong>
             <span className="art-foot">A little help goes a long way.</span>
           </>
-        ) : id === "give-take-userdes" ? (
-          <>
-            <strong>
-              Better
-              <br />
-              together<span>.</span>
-            </strong>
-            <span className="art-foot">Ask. Learn. Share.</span>
-          </>
         ) : (
           <>
-            <strong>
-              Geo
-              <br />
-              Master
-              <span>
-                <ArrowUpRight size={40} />
-              </span>
-            </strong>
-            <span className="art-foot">An experiment in HTML.</span>
+            <strong className="activity-art-title">{project.artTitle}</strong>
+            <span className="art-foot">{project.artCaption}</span>
           </>
         )}
       </div>

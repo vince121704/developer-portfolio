@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!--
+    Give & Take - Asia Pacific College Student Tutoring Website
+    index.html - Single Page Application (SPA)
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Tutors | Give &amp; Take</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="find-tutors">
+
+
+    <!-- ======================================================
+         HEADER
+         With APC Logo in the top right.
+    ====================================================== -->
+    <header id="site-header">
+        <div class="header-left">
+            <div class="school-name">Asia Pacific College</div>
+            <h1>Give &amp; Take</h1>
+            <p class="tagline">APC Peer-to-Peer Student Tutoring Platform</p>
+        </div>
+        <img class="header-logo" src="nu-apc-cons-logo.png" alt="APC Logo">
+    </header>
+
+    <!-- ======================================================
+         NAVIGATION BAR
+    ====================================================== -->
+    <nav id="navbar" class="navbar navbar-expand-md navbar-dark" aria-label="Main navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            <span class="ms-1">Menu</span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-navigation">
+        <ul class="nav navbar-nav">
+            <li><a class="nav-link" href="index.html" id="nav-home">Home</a></li>
+            <li><a class="nav-link" href="find-tutors.html" id="nav-find-tutors">Find Tutors</a></li>
+            <li><a class="nav-link" href="find-students.html" id="nav-find-students">Find Students</a></li>
+
+            <!-- Logged-out links -->
+            <li class="nav-logged-out"><a class="nav-link" href="login.html" id="nav-login">Login</a></li>
+            <li class="nav-logged-out"><a class="nav-link" href="signup.html" id="nav-signup">Sign Up</a></li>
+
+            <!-- Shared Logged-in links -->
+            <li class="nav-logged-in"><a class="nav-link" href="messages.html" id="nav-messages">Messages</a></li>
+            
+            <!-- Student-Specific links -->
+            <li class="nav-student-only"><a class="nav-link" href="become-tutor.html" id="nav-become-tutor">Become a Tutor</a></li>
+            <li class="nav-student-only"><a class="nav-link" href="student-profile.html" id="nav-student-profile">Student Dashboard</a></li>
+
+            <!-- Tutor-Specific links -->
+            <li class="nav-tutor-only"><a class="nav-link" href="tutor-dashboard.html" id="nav-tutor-dashboard">Tutor Dashboard</a></li>
+
+            <li class="nav-logged-in"><a class="nav-link" href="settings.html" id="nav-settings">Settings</a></li>
+            <li class="nav-logged-in"><a class="nav-link" href="#" onclick="handleLogout(); return false;" id="nav-logout">Logout</a></li>
+        </ul>
+        </div>
+    </nav>
+
+    <!-- Notice bar for login status -->
+    <div id="notice-bar" class="alert alert-info mb-0 rounded-0" role="status">Welcome to Give &amp; Take!</div>
+
+    <!-- ======================================================
+         MAIN CONTENT CONTAINER
+    ====================================================== -->
+    <main id="main-content" tabindex="-1" class="container">
+
+        <!-- ==========================================
+             PAGE: HOME
+        ========================================== -->
+        <section id="page-find-tutors" class="page-section active">
+            <h2>Find Tutors</h2>
+            <p>Search APC peer tutors by school department and subjects.</p>
+
+            <hr class="divider">
+
+            <div class="card filter-card mb-4">
+                <h4>Filter Tutors</h4>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="filter-school" class="form-label">Filter by APC School:</label>
+                        <select class="form-select" id="filter-school" onchange="searchTutors()">
+                            <option value="">All Schools</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="filter-subject" class="form-label">Search Subject:</label>
+                        <input class="form-control" type="text" id="filter-subject" oninput="searchTutors()" placeholder="e.g., Python, Accounting, Physics...">
+                    </div>
+                </div>
+            </div>
+
+            <div id="tutors-results" aria-live="polite">Loading tutors list...</div>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

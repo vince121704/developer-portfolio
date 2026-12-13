@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Give &amp; Take - APC</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="auth-wrapper auth-login">
+        <div class="login-box card">
+            <img class="auth-logo" src="nu-apc-cons-logo.png" alt="Asia Pacific College seal">
+            <h1>Log in</h1>
+            <p class="subtitle">Asia Pacific College Student Tutoring Platform</p>
+
+            <form onsubmit="handleLoginSubmit(); return false;">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input class="form-control" type="email" id="login-email" autocomplete="email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input class="form-control" type="password" id="login-password" autocomplete="current-password" placeholder="Enter your password">
+                </div>
+
+                <div id="login-msg" class="msg-error" style="display:none;"></div>
+
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+
+            <button type="button" class="btn btn-outline-primary" onclick="signInToDemo()">Open Demo Account</button>
+            <div class="bottom-links">
+                Don't have an account? <a href="signup.html">Sign Up</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function signInToDemo() {
+            loadData();
+            currentUser = registeredUsers.find(user => user.email === demoEmail);
+            saveCurrentUser();
+            window.location.href = "tutor-dashboard.html";
+        }
+
+        function handleLoginSubmit() {
+            var email = document.getElementById("login-email").value.trim();
+            var password = document.getElementById("login-password").value;
+            clearMessage("login-msg");
+
+            if (!email || !password) {
+                showMessage("login-msg", "Please fill in all fields.", "error");
+                return;
+            }
+
+            var found = null;
+            for (var i = 0; i < registeredUsers.length; i++) {
+                if (registeredUsers[i].email === email && registeredUsers[i].password === password) {
+                    found = registeredUsers[i];
+                    break;
+                }
+            }
+
+            if (found) {
+                currentUser = found;
+                saveCurrentUser();
+                showMessage("login-msg", "Login successful! Redirecting...", "success");
+                setTimeout(function () { window.location.href = found.email === demoEmail ? "tutor-dashboard.html" : "index.html"; }, 1000);
+            } else {
+                showMessage("login-msg", "Incorrect email or password.", "error");
+            }
+        }
+    </script>
+</body>
+
+</html>

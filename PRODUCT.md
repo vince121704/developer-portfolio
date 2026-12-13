@@ -7,7 +7,7 @@ Web SPA. React, Vite, Tailwind CSS. Public GitHub repository and GitHub Pages ho
 Present Vince Andrew Lacuesta's development work to classmates, instructors, and visitors. Make the work, source code, background, and GitHub profile easy to find.
 
 ## Confirmed content
-GitHub username: vince121704. The user confirmed that Give & Take is the USERDES project. The public account also contains its React implementation and GeoMaster. No email, LinkedIn profile, employment history, or commercial claims were supplied.
+GitHub username: vince121704. The user confirmed that Give & Take is the USERDES project. The portfolio retains the React implementation and includes supplied WEBPROG Activities 1 through 5. Userdes Bootstrap is Activity 4. The Supabase Give & Take listing and GeoMaster were removed at the user's request. The navigation wordmark is vxnce. No email, LinkedIn profile, employment history, or commercial claims were supplied.
 
 ## Capabilities
 Persistent light/dark theme; responsive anchor navigation and mobile menu; searchable category filters; expandable project details; copy GitHub profile link. Optional live API fetching is omitted to keep the portfolio independent of rate limits.

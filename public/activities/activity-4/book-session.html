@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+    Give & Take - Asia Pacific College Student Tutoring Website
+    index.html - Single Page Application (SPA)
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Tutoring Session | Give &amp; Take</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="book-session">
+
+
+    <!-- ======================================================
+         HEADER
+         With APC Logo in the top right.
+    ====================================================== -->
+    <header id="site-header">
+        <div class="header-left">
+            <div class="school-name">Asia Pacific College</div>
+            <h1>Give &amp; Take</h1>
+            <p class="tagline">APC Peer-to-Peer Student Tutoring Platform</p>
+        </div>
+        <img class="header-logo" src="nu-apc-cons-logo.png" alt="APC Logo">
+    </header>
+
+    <!-- ======================================================
+         NAVIGATION BAR
+    ====================================================== -->
+    <nav id="navbar" class="navbar navbar-expand-md navbar-dark" aria-label="Main navigation">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+            <span class="ms-1">Menu</span>
+        </button>
+        <div class="collapse navbar-collapse" id="main-navigation">
+        <ul class="nav navbar-nav">
+            <li><a class="nav-link" href="index.html" id="nav-home">Home</a></li>
+            <li><a class="nav-link" href="find-tutors.html" id="nav-find-tutors">Find Tutors</a></li>
+            <li><a class="nav-link" href="find-students.html" id="nav-find-students">Find Students</a></li>
+
+            <!-- Logged-out links -->
+            <li class="nav-logged-out"><a class="nav-link" href="login.html" id="nav-login">Login</a></li>
+            <li class="nav-logged-out"><a class="nav-link" href="signup.html" id="nav-signup">Sign Up</a></li>
+
+            <!-- Shared Logged-in links -->
+            <li class="nav-logged-in"><a class="nav-link" href="messages.html" id="nav-messages">Messages</a></li>
+            
+            <!-- Student-Specific links -->
+            <li class="nav-student-only"><a class="nav-link" href="become-tutor.html" id="nav-become-tutor">Become a Tutor</a></li>
+            <li class="nav-student-only"><a class="nav-link" href="student-profile.html" id="nav-student-profile">Student Dashboard</a></li>
+
+            <!-- Tutor-Specific links -->
+            <li class="nav-tutor-only"><a class="nav-link" href="tutor-dashboard.html" id="nav-tutor-dashboard">Tutor Dashboard</a></li>
+
+            <li class="nav-logged-in"><a class="nav-link" href="settings.html" id="nav-settings">Settings</a></li>
+            <li class="nav-logged-in"><a class="nav-link" href="#" onclick="handleLogout(); return false;" id="nav-logout">Logout</a></li>
+        </ul>
+        </div>
+    </nav>
+
+    <!-- Notice bar for login status -->
+    <div id="notice-bar" class="alert alert-info mb-0 rounded-0" role="status">Welcome to Give &amp; Take!</div>
+
+    <!-- ======================================================
+         MAIN CONTENT CONTAINER
+    ====================================================== -->
+    <main id="main-content" tabindex="-1" class="container">
+
+        <!-- ==========================================
+             PAGE: HOME
+        ========================================== -->
+        <section id="page-book-session" class="page-section active">
+            <h2>Book a Tutoring Session</h2>
+            <p>Request a session timeslot with your selected tutor.</p>
+
+            <hr class="divider">
+
+            <div id="booking-tutor-info"></div>
+
+            <form id="booking-form" onsubmit="handleBookSession(); return false;">
+                <div class="form-group">
+                    <label for="booking-subject">Subject You Need Help With:</label>
+                    <input class="form-control" type="text" id="booking-subject" placeholder="e.g., Calculus, Python Programming, Accounting...">
+                </div>
+                <div class="form-group">
+                    <label for="booking-date">Date:</label>
+                    <input class="form-control" type="date" id="booking-date">
+                </div>
+                <div class="form-group">
+                    <label for="booking-time">Time Slot:</label>
+                    <input class="form-control" type="time" id="booking-time">
+                </div>
+                <div class="form-group">
+                    <label for="booking-mode">Tutoring Mode:</label>
+                    <select class="form-select" id="booking-mode">
+                        <option value="">-- Choose Mode --</option>
+                        <option value="Online (Video Call)">Online (Video Call)</option>
+                        <option value="Face-to-Face (APC Library/Study Area)">Face-to-Face (APC Library/Study Area)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="booking-notes">Additional Topics or Notes:</label>
+                    <textarea id="booking-notes" rows="3" placeholder="Explain what help you need..."></textarea>
+                </div>
+                <div id="booking-msg" class="msg-error" style="display:none;"></div>
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Submit Request</button>
+                    &nbsp;
+                    <a href="find-tutors.html" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </section>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

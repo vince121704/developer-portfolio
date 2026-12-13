@@ -37,35 +37,96 @@ export const projects = [
       "Organizing a React application and turning a design concept into a usable web experience.",
   },
   {
-    id: "give-take-userdes",
-    title: "Learning, together.",
-    category: "UI/UX",
-    type: "USERDES · Give & Take",
+    id: "activity-1",
+    title: "What I Did This Weekend",
+    category: "Web",
+    type: "WEBPROG · Activity 1",
     summary:
-      "The Give & Take project: a student-centered peer-tutoring experience for Asia Pacific College.",
-    tags: ["UI/UX", "JavaScript", "Supabase"],
-    repo: "https://github.com/vince121704/give-and-take",
-    image: "userdes.webp",
-    problem:
-      "Make peer tutoring approachable for students who want to ask for help or share what they know.",
+      "A personal weekend reflection presented as a simple, styled HTML page.",
+    tags: ["HTML", "Inline CSS"],
+    artTitle: "A weekend,\nin words.",
+    artCaption: "Activity 1 · HTML foundations",
+    problem: "Present a personal reflection as a readable web page.",
     approach:
-      "Focus the experience on the needs of the APC community, using clear navigation and a learning-focused presentation.",
+      "Use headings, paragraphs, horizontal rules, and inline styles to organize the weekend story.",
     learning:
-      "Connecting user-centered design decisions with a functional web project.",
+      "Building a first page with HTML structure and basic visual styling.",
+    live: `${import.meta.env.BASE_URL}activities/activity-1/index.html`,
+    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-1",
   },
   {
-    id: "geomaster",
-    title: "GeoMaster",
+    id: "activity-2",
+    title: "Personal Profile",
     category: "Web",
-    type: "Web project · Source exploration",
+    type: "WEBPROG · Activity 2",
     summary:
-      "An HTML-based project from my GitHub collection. Explore the source and follow its development.",
-    tags: ["HTML", "CSS", "Web"],
-    repo: "https://github.com/vince121704/GeoMaster",
-    image: "geomaster.webp",
-    problem: "Practice building and organizing a browser-based project.",
+      "A three-page personal site with a profile, skills, and contact information.",
+    tags: ["HTML", "CSS", "Navigation"],
+    artTitle: "A little\nabout me.",
+    artCaption: "Activity 2 · A connected personal site",
+    problem: "Organize personal information across a small website.",
     approach:
-      "Work directly with the web platform and keep the source available on GitHub.",
-    learning: "Strengthening the fundamentals that support my React work.",
+      "Connect profile, skills, and contact pages with shared navigation and a common stylesheet.",
+    learning:
+      "Using external CSS and relative links to keep multiple pages consistent.",
+    live: `${import.meta.env.BASE_URL}activities/activity-2/index.html`,
+    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-2",
+  },
+  {
+    id: "activity-3",
+    title: "Rhythm Game Blog",
+    category: "Web",
+    type: "WEBPROG · Activity 3",
+    summary:
+      "A newspaper-style blog with ten rhythm-game articles, a CSS Grid layout, and a mobile-friendly reading experience.",
+    tags: ["HTML", "CSS Grid", "Responsive design"],
+    artTitle: "Find your\nrhythm.",
+    artCaption: "Activity 3 · Grid and mobile",
+    problem:
+      "Make a collection of rhythm-game articles easy to explore and read.",
+    approach:
+      "Create Home, Articles, and About pages plus ten individual posts. Use CSS Grid for the article layout and a media query to stack it on mobile.",
+    learning:
+      "Building responsive editorial layouts and maintaining navigation across a larger set of pages.",
+    live: `${import.meta.env.BASE_URL}activities/activity-3/index.html`,
+    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-3",
+  },
+  {
+    id: "activity-4",
+    title: "Give & Take — Bootstrap",
+    category: "UI/UX",
+    type: "WEBPROG · Activity 4 · USERDES project",
+    summary:
+      "The Bootstrap version of the APC peer-tutoring project, with tutor discovery, booking screens, and student and tutor dashboards.",
+    tags: ["Bootstrap", "JavaScript", "UI/UX"],
+    artTitle: "Learn.\nShare. Grow.",
+    artCaption: "Activity 4 · Give & Take",
+    problem:
+      "Adapt the Give & Take tutoring experience into a responsive Bootstrap website.",
+    approach:
+      "Combine Bootstrap navigation, forms, cards, and accordions with the APC visual identity. Browser storage simulates accounts, bookings, and messages; this is a frontend demonstration without a live backend.",
+    learning:
+      "Applying Bootstrap components while keeping a consistent user experience across tutoring workflows.",
+    live: `${import.meta.env.BASE_URL}activities/activity-4/index.html`,
+    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-4",
+  },
+  {
+    id: "activity-5",
+    title: "Mini Expense Tracker",
+    category: "Web",
+    type: "WEBPROG · Activity 5",
+    summary:
+      "A browser-based expense tracker with validated entries, category filters, title search, and persistent local storage.",
+    tags: ["JavaScript", "localStorage", "Forms"],
+    artTitle: "Small spends.\nClear totals.",
+    artCaption: "Activity 5 · Everyday JavaScript",
+    problem:
+      "Track everyday expenses and see a running total of the currently visible records.",
+    approach:
+      "Render expense objects dynamically, validate title and amount inputs, filter by category and search, and save entries locally. Format totals in Philippine pesos.",
+    learning:
+      "Combining DOM updates, event handlers, array methods, validation, and browser storage in one small application.",
+    live: `${import.meta.env.BASE_URL}activities/activity-5/index.html`,
+    repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-5",
   },
 ];

@@ -1,4 +1,26 @@
 import { test, expect } from "@playwright/test";
+test("requested activities and navigation branding are present", async ({
+  page,
+  request,
+  baseURL,
+}) => {
+  await page.goto("");
+  await expect(page.getByRole("link", { name: "vxnce home" })).toBeVisible();
+  await expect(page.locator(".project-row")).toHaveCount(6);
+  await expect(
+    page.locator(".project-row").filter({ hasText: "GeoMaster" }),
+  ).toHaveCount(0);
+  await expect(
+    page.locator(".project-row").filter({ hasText: "Supabase" }),
+  ).toHaveCount(0);
+  for (let activity = 1; activity <= 5; activity++) {
+    const response = await request.get(
+      new URL(`activities/activity-${activity}/index.html`, baseURL).href,
+    );
+    expect(response.ok()).toBe(true);
+    expect(await response.text()).toMatch(/<html[\s>]/i);
+  }
+});
 test("filters, search, details, and persistent theme work", async ({
   page,
 }) => {
@@ -8,11 +30,11 @@ test("filters, search, details, and persistent theme work", async ({
   await expect(
     page.getByRole("heading", { name: "Thoughtful design. Purposeful code." }),
   ).toBeVisible();
-  await expect(page.locator(".project-row")).toHaveCount(3);
+  await expect(page.locator(".project-row")).toHaveCount(6);
   await page.getByRole("button", { name: "UI/UX", exact: true }).click();
   await expect(page.locator(".project-row")).toHaveCount(1);
   await expect(
-    page.getByRole("heading", { name: "Learning, together." }),
+    page.getByRole("heading", { name: /Give & Take.*Bootstrap/ }),
   ).toBeVisible();
   await page.getByRole("button", { name: "All", exact: true }).click();
   await page.getByRole("searchbox").fill("not-a-project");

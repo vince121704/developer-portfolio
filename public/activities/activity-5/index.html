@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mini expense tracker</title>
+  <script defer src="script.js"></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&amp;display=swap">
+  <style>
+    @font-face {
+      font-family: Torus;
+      src: local("Torus Regular"), local("Torus-Regular"), local("Torus");
+      font-weight: 400;
+    }
+
+    @font-face {
+      font-family: Torus;
+      src: local("Torus Bold"), local("Torus-Bold");
+      font-weight: 700;
+    }
+
+    :root {
+      color-scheme: dark;
+      font-family: Torus, Nunito, "Segoe UI", system-ui, sans-serif;
+      color: #fff4fa;
+      background: #211921;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    ::selection {
+      background: #ff94c2;
+      color: #2a1422;
+    }
+    .wrap {
+      width: calc(100% - 32px);
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      flex: none;
+      aspect-ratio: 1;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      background: #ac3b73;
+    }
+    .badge svg { width: 77%; }
+
+    .masthead {
+      background:
+        linear-gradient(118deg, transparent 68%, #ffffff13 68% 75%, transparent 75%),
+        linear-gradient(118deg, transparent 80%, #ffffff19 80% 89%, transparent 89%),
+        linear-gradient(105deg, #683054, #942f65);
+      border-bottom: 3px solid #e872a8;
+    }
+
+    .masthead .wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-block: 34px 38px;
+    }
+    h1, h2, p { margin: 0; }
+    h1 {
+      font: 900 2.5rem/1.1 Nunito, Torus, system-ui, sans-serif;
+      letter-spacing: -.035em;
+    }
+    h2 { font-size: 1.12rem; }
+    main.wrap { padding-block: 24px 48px; }
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .52fr);
+      gap: 18px;
+      align-items: start;
+    }
+    section {
+      background: #342731;
+      border-radius: 12px;
+    }
+    section > h2 { padding: 16px 18px 12px; }
+
+    .filters {
+      padding: 0 18px;
+      background: #3e2e3a;
+    }
+    .search { padding-top: 14px; }
+    fieldset {
+      border: 0;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      column-gap: 14px;
+    }
+    .tabs label {
+      position: relative;
+      display: block;
+      cursor: pointer;
+    }
+    .tabs span {
+      display: grid;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 2px;
+      border-bottom: 3px solid transparent;
+    }
+    .tabs input:checked + span {
+      border-color: #ff94c2;
+      color: #fff4fa;
+    }
+    .tabs label:hover span { color: #fff4fa; }
+    .tabs input:focus-visible + span, :focus-visible {
+      outline: 2px solid #ff94c2;
+      outline-offset: 2px;
+    }
+
+    .results-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 12px 4px 18px;
+      min-height: 48px;
+      color: #dbc2d2;
+      font-size: .875rem;
+    }
+    #clear-filters {
+      width: auto;
+      background: transparent;
+      color: #ff94c2;
+    }
+    #clear-filters:hover { background: #513649; }
+    #error, #confirmation {
+      padding: 9px 10px;
+      border-radius: 7px;
+    }
+    #error { background: #522e3e; }
+    #confirmation { background: #261d25; }
+
+    .list-heading, li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-inline: 18px;
+    }
+    .list-heading {
+      min-height: 35px;
+      background: #2c212b;
+      color: #dbc2d2;
+      font-size: .8rem;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    li {
+      min-height: 57px;
+      padding-block: 8px;
+    }
+    li:nth-child(even) { background: #3b2c38; }
+    li + li { border-top: 1px solid #4d3a48; }
+    .details {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-weight: 700;
+    }
+    li small {
+      display: block;
+      margin-top: 2px;
+      color: #dbc2d2;
+      font-weight: 400;
+    }
+    .amount, #total {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .empty { color: #dbc2d2; }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 13px 18px;
+      border-top: 1px solid #644b5c;
+    }
+    #total {
+      color: #ff94c2;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    form {
+      display: grid;
+      gap: 13px;
+      padding: 0 18px 18px;
+    }
+    label {
+      display: grid;
+      gap: 5px;
+      color: #dbc2d2;
+      font-size: .875rem;
+      font-weight: 700;
+    }
+    form input, .search input, select, button {
+      width: 100%;
+      min-width: 0;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font: inherit;
+    }
+    form input, .search input, select {
+      background: #261d25;
+      border: 1px solid #87657b;
+      color: #fff4fa;
+    }
+    input::placeholder { color: #c8aabb; }
+    [aria-invalid="true"] { outline: 1px solid #ffb1bd; }
+    button {
+      border: 0;
+      cursor: pointer;
+      background: #ff94c2;
+      color: #2a1422;
+      font-weight: 700;
+    }
+    button:hover { background: #ffb0d2; }
+    #error, #storage-warning {
+      color: #ffc0cc;
+      font-size: .875rem;
+    }
+    #confirmation {
+      color: #dbc2d2;
+      font-size: .875rem;
+    }
+    #storage-warning { margin-bottom: 12px; }
+
+    @media (max-width: 690px) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      h1 { font-size: 1.8rem; }
+      .masthead .wrap {
+        gap: 12px;
+        padding-block: 25px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="masthead">
+    <div class="wrap">
+      <span class="badge" aria-hidden="true">
+        <svg viewBox="0 0 90 46" focusable="false">
+          <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 37V19m0 9c0-11 14-11 14 0v9m0-9c0-11 14-11 14 0v9"/>
+            <path d="M44 28h16c0-14-18-13-18 0 0 9 8 13 16 7"/>
+            <path d="M69 12v18q0 9 8 6m-13-17h12"/>
+            <path d="M85 10v15"/>
+          </g>
+          <circle cx="85" cy="36" r="3.5" fill="currentColor"/>
+        </svg>
+      </span>
+      <h1>mini expense tracker</h1>
+    </div>
+  </header>
+  <main class="wrap">
+    <p id="storage-warning" role="status" hidden></p>
+    <div class="layout">
+      <section id="expenses" aria-labelledby="list-heading">
+        <h2 id="list-heading">Expenses</h2>
+        <div class="filters">
+          <label class="search">Search titles
+            <input id="search" type="search" placeholder="e.g. Lunch">
+          </label>
+          <fieldset class="tabs" id="category-filters">
+            <legend class="visually-hidden">Filter by category</legend>
+            <label><input class="visually-hidden" type="radio" name="filter" value="All" checked><span>All</span></label>
+            <label><input class="visually-hidden" type="radio" name="filter" value="Food"><span>Food</span></label>
+            <label><input class="visually-hidden" type="radio" name="filter" value="Transport"><span>Transport</span></label>
+            <label><input class="visually-hidden" type="radio" name="filter" value="Other"><span>Other</span></label>
+          </fieldset>
+        </div>
+        <div class="results-toolbar">
+          <p id="result-count"></p>
+          <button id="clear-filters" type="button" hidden>Clear filters</button>
+        </div>
+        <div class="list-heading" aria-hidden="true"><span>Expense</span><span>Amount</span></div>
+        <ul id="expense-list"></ul>
+        <p class="total">Total shown <output id="total" aria-label="Total shown" aria-live="polite"></output></p>
+      </section>
+      <section aria-labelledby="add-heading">
+        <h2 id="add-heading">Add expense</h2>
+        <form id="expense-form" novalidate>
+          <label>Title
+            <input id="title" type="text" placeholder="e.g. Lunch" maxlength="120" required>
+          </label>
+          <label>Amount (PHP)
+            <input id="amount" type="number" inputmode="decimal" placeholder="0.00" min="0.01" max="999999999.99" step="0.01" required>
+          </label>
+          <label>Category
+            <select id="category">
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <p id="error" role="alert" hidden></p>
+          <button type="submit">Add expense</button>
+          <p id="confirmation" role="status" hidden></p>
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

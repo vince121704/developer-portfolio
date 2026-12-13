@@ -44,7 +44,7 @@ Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Uti
 | Persistent theme | App.jsx and index.html |
 | Multiple interactions | Category filters, search, project details, mobile menu, copy link |
 | Section navigation | #work, #about, #contact anchors |
-| USERDES / WEBPROG projects | Give & Take original and React implementation |
+| USERDES / WEBPROG projects | Give & Take Bootstrap (Activity 4) and React implementation |
 | Responsive UI | Mobile, tablet, and desktop layouts; reduced-motion support |
 | Public hosting | GitHub Actions Pages workflow |
 
@@ -66,3 +66,7 @@ The optional live GitHub API feature is not included; project content is bundled
 ## Update content
 
 Edit `src/data.js` to update project descriptions, technology lists, and project links. Personal introduction copy is in Hero.jsx and About.jsx. Only a supplied GitHub profile is listed; add an email or LinkedIn link when available.
+
+## Coursework demos
+
+The five supplied activities are hosted under `public/activities/activity-1/` through `activity-5/`. Activity 4 is Userdes Bootstrap. These files preserve the supplied coursework, including its own styles and interactions; Bootstrap and Google Fonts resources need an internet connection. The Bootstrap demo simulates data in browser storage and has no live backend. Each activity has demo and source links in the portfolio. The Supabase Give & Take entry and GeoMaster are no longer listed. The navigation wordmark is `vxnce`.
