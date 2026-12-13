@@ -7,14 +7,16 @@ function Project({ project }) {
     <article className="project-row">
       <a
         className="project-snapshot"
-        href={live}
+        href={live || repo}
         target="_blank"
         rel="noreferrer"
-        aria-label={`Open ${title} live website`}
+        aria-label={
+          live ? `Open ${title} live website` : `View ${title} source code`
+        }
       >
         <img
           src={`${import.meta.env.BASE_URL}screenshots/${id}.png`}
-          alt={`${title} — screenshot of the live project`}
+          alt={`${title} screenshot`}
           width="1440"
           height="1000"
           loading="lazy"
@@ -54,8 +56,8 @@ export default function Projects() {
       <div className="section-heading">
         <h2>My projects</h2>
         <p>
-          Here are my WEBPROG activities. Click a project to try it, or view the
-          code.
+          Here are my WEBPROG activities and other projects. Open a website or
+          check its code.
         </p>
       </div>
       <div className="filter-bar">

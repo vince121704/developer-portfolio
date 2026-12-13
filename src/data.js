@@ -80,4 +80,16 @@ export const projects = [
     live: `${import.meta.env.BASE_URL}activities/activity-5/index.html`,
     repo: "https://github.com/vince121704/vxnceportfolio/tree/main/public/activities/activity-5",
   },
+{
+  "id": "geomaster",
+  "title": "GeoMaster",
+  "type": "Quiz game project",
+  "summary": "A geography and earth-science quiz game with difficulty levels, guest play, and a leaderboard. It runs locally with Flask.",
+  "tags": [
+    "Python",
+    "Flask",
+    "SQLite"
+  ],
+  "repo": "https://github.com/vince121704/GeoMaster"
+},
 ];
