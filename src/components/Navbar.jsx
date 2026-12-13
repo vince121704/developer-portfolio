@@ -1,7 +1,7 @@
 import { useState } from "react";
 const links = [
-  { id: "work", label: "Work" },
   { id: "about", label: "About" },
+  { id: "work", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
 export default function Navbar() {

@@ -30,8 +30,8 @@ export default function App() {
             setTheme((t) => (t === "light" ? "dark" : "light"))
           }
         />
-        <Projects />
         <About />
+        <Projects />
         <Contact />
       </main>
       <Footer />
