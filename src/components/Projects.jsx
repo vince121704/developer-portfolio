@@ -1,19 +1,8 @@
 import { useMemo, useState } from "react";
-import { ArrowDown, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { projects } from "../data";
 function Project({ project }) {
-  const {
-    title,
-    type,
-    summary,
-    tags,
-    repo,
-    live,
-    problem,
-    approach,
-    learning,
-    id,
-  } = project;
+  const { title, type, summary, tags, repo, live, id } = project;
   return (
     <article className="project-row">
       <a
@@ -50,19 +39,6 @@ function Project({ project }) {
             View code
           </a>
         </div>
-        <details>
-          <summary>
-            More info <ArrowDown size={15} />
-          </summary>
-          <dl>
-            <dt>What it’s for</dt>
-            <dd>{problem}</dd>
-            <dt>How I made it</dt>
-            <dd>{approach}</dd>
-            <dt>What I learned</dt>
-            <dd>{learning}</dd>
-          </dl>
-        </details>
       </div>
     </article>
   );

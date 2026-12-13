@@ -19,3 +19,6 @@ The portfolio keeps the midterm requirements and removes redundant controls. Dar
 - **Direct contact links:** mailto opens an email app; GitHub and LinkedIn open the supplied profiles. A form would need a sending service, which the rubric does not require.
 
 Other supporting files: `src/data.js` holds project, skill, and profile content; `index.html` initializes the theme; the remaining section components supply the introduction, background, and footer.
+
+## Follow-up simplification
+The optional More info sections were removed. Project tags now name languages and frameworks only. Search and the mobile menu remain the two required extra interactions. Project metadata uses dashes rather than middle dots.

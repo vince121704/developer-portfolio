@@ -27,7 +27,7 @@ pnpm preview
 
 `App.jsx` uses `useState` and `useEffect` to update the theme and persist it in localStorage. The small initializer in `index.html` restores the saved preference before React renders, defaulting to dark when no choice has been saved. Storage failures are handled so theme switching still works.
 
-`Projects.jsx` uses a controlled search input and `useMemo` to search project titles, descriptions, and technology tags. A clear-search action handles empty results. Native `<details>` elements expose the goal, approach, and learning notes for each project.
+`Projects.jsx` uses a controlled search input and `useMemo` to search project titles, descriptions, and technology tags. A clear-search action handles empty results. Extra project details were removed; technology tags list only the languages and frameworks used.
 
 `Navbar.jsx` uses state for the mobile menu. Anchor links provide section navigation without requiring server-side routing. `Contact.jsx` maps a list of direct school-email, GitHub, and LinkedIn links. The email link opens the visitor’s email app; there is no contact-form backend.
 
@@ -42,7 +42,7 @@ Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Uti
 | Arrays, maps, stable keys | src/data.js, Projects.jsx, About.jsx, Navbar.jsx |
 | Props destructuring | Navbar({ theme, onToggleTheme }), Project({ project }) |
 | Persistent theme | App.jsx and index.html |
-| Multiple interactions | Search, project details, mobile menu |
+| Multiple interactions | Search, mobile menu |
 | Section navigation | #work, #about, #contact anchors |
 | USERDES / WEBPROG projects | Give & Take Bootstrap (Activity 4) and React implementation |
 | Responsive UI | Mobile, tablet, and desktop layouts; reduced-motion support |
@@ -50,7 +50,7 @@ Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Uti
 
 ## Checks
 
-Browser tests cover contact links, default dark theme, search, empty results, expanded details, theme persistence, mobile navigation, JavaScript errors, and horizontal overflow at 375px, 768px, and 1440px. Screenshots include both themes. Tests use a local Microsoft Edge installation; change `launchOptions.executablePath` in `playwright.config.js` for another OS or browser installation.
+Browser tests cover contact links, default dark theme, search, empty results, theme persistence, mobile navigation, JavaScript errors, and horizontal overflow at 375px, 768px, and 1440px. Screenshots include both themes. Tests use a local Microsoft Edge installation; change `launchOptions.executablePath` in `playwright.config.js` for another OS or browser installation.
 
 ```sh
 pnpm exec playwright test

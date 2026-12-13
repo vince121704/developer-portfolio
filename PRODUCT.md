@@ -10,9 +10,11 @@ Present Vince Andrew Lacuesta's development work to classmates, instructors, and
 GitHub username: vince121704. The user confirmed that Give & Take is the USERDES project. The portfolio retains the React implementation and includes supplied WEBPROG Activities 1 through 5. Userdes Bootstrap is Activity 4. The Supabase Give & Take listing and GeoMaster were removed at the user's request. The navigation wordmark is vxnce. Contact details: vrlacuesta@student.apc.edu.ph and https://www.linkedin.com/in/vince-andrew-lacuesta-15b032250/. No employment history or commercial claims were supplied.
 
 ## Capabilities
-Persistent light/dark theme with dark as the default; responsive anchor navigation and mobile menu; project search; expandable project details; direct school-email, GitHub, and LinkedIn links. Category buttons and clipboard feedback were removed to keep only useful features. Optional live API fetching is omitted to keep the portfolio independent of rate limits.
+Persistent light/dark theme with dark as the default; responsive anchor navigation and mobile menu; project search; direct school-email, GitHub, and LinkedIn links. Category buttons and clipboard feedback were removed to keep only useful features. Optional live API fetching is omitted to keep the portfolio independent of rate limits.
 
 ## Presentation preference
 The user requested a simple school-project portfolio with casual wording. Avoid marketing slogans, oversized editorial typography, and a professional agency presentation.
 
 The user further clarified that the design should look beginner-made: basic layout and controls with casual wording, while keeping the assignment features working.
+
+Optional project details were removed to simplify the page. Search and the mobile menu provide the two additional interactions. Project metadata uses dashes instead of middle dots; tags list languages and frameworks only.

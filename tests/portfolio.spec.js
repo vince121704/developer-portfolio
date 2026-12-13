@@ -8,6 +8,7 @@ test("requested activities and navigation branding are present", async ({
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("link", { name: "vxnce home" })).toBeVisible();
   await expect(page.locator(".project-row")).toHaveCount(6);
+  await expect(page.locator("details")).toHaveCount(0);
   await expect(
     page.locator(".project-row").filter({ hasText: "GeoMaster" }),
   ).toHaveCount(0);
@@ -34,7 +35,7 @@ test("requested activities and navigation branding are present", async ({
     expect(await response.text()).toMatch(/<html[\s>]/i);
   }
 });
-test("search, details, and persistent theme work", async ({ page }) => {
+test("search and persistent theme work", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("");
@@ -53,8 +54,6 @@ test("search, details, and persistent theme work", async ({ page }) => {
     page.getByRole("heading", { name: "No projects found." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear search" }).click();
-  await page.locator("summary").first().click();
-  await expect(page.locator("details").first()).toHaveAttribute("open", "");
   const original = await page.locator("html").getAttribute("data-theme");
   await page.getByRole("button", { name: /Switch to .* mode/ }).click();
   const changed = original === "light" ? "dark" : "light";
