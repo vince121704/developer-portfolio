@@ -53,12 +53,12 @@ function Project({ project }) {
         </div>
         <details>
           <summary>
-            Behind the project <ArrowDown size={15} />
+            More about this project <ArrowDown size={15} />
           </summary>
           <dl>
-            <dt>The goal</dt>
+            <dt>What it’s for</dt>
             <dd>{problem}</dd>
-            <dt>The approach</dt>
+            <dt>How I made it</dt>
             <dd>{approach}</dd>
             <dt>What I learned</dt>
             <dd>{learning}</dd>
@@ -85,13 +85,10 @@ export default function Projects() {
   return (
     <section id="work" className="section shell">
       <div className="section-heading">
-        <h2>
-          Selected work<span>.</span>
-        </h2>
+        <h2>My projects</h2>
         <p>
-          Ideas, experiments, and lessons
-          <br />
-          turned into something you can use.
+          These are my WEBPROG activities and Give & Take projects. You can open
+          each website or check the code.
         </p>
       </div>
       <div className="filter-bar">
@@ -121,7 +118,7 @@ export default function Projects() {
       <p className="sr-only" role="status">
         {filtered.length} projects found
       </p>
-      <div>
+      <div className="project-grid">
         {filtered.map((project) => (
           <Project key={project.id} project={project} />
         ))}

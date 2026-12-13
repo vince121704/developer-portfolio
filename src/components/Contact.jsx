@@ -17,16 +17,8 @@ export default function Contact() {
   return (
     <section id="contact" className="section shell contact-section">
       <div>
-        <h2>
-          Let’s make
-          <br />
-          something matter<span>.</span>
-        </h2>
-        <p>
-          Have an idea, a question, or a project in mind?
-          <br />
-          Find me on GitHub. I’d love to connect.
-        </p>
+        <h2>Contact</h2>
+        <p>You can find my projects and get in touch through GitHub.</p>
       </div>
       <div className="contact-actions">
         <a
@@ -35,7 +27,7 @@ export default function Contact() {
           target="_blank"
           rel="noreferrer"
         >
-          <Github size={20} /> Visit my GitHub <ArrowUpRight size={18} />
+          <Github size={20} /> My GitHub <ArrowUpRight size={18} />
         </a>
         <button className="copy-button" onClick={copy}>
           {status === "copied" ? <Check size={16} /> : <Copy size={16} />}{" "}

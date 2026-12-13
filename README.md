@@ -1,6 +1,6 @@
 # Vince Andrew Lacuesta — Developer Portfolio
 
-A responsive single-page portfolio built for the WEBPROG midterm with React, Vite, and Tailwind CSS.
+A simple student portfolio built for the WEBPROG midterm with React, Vite, and Tailwind CSS.
 
 - Live: https://vince121704.github.io/developer-portfolio/
 - Repository: https://github.com/vince121704/developer-portfolio

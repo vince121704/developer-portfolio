@@ -11,3 +11,6 @@ GitHub username: vince121704. The user confirmed that Give & Take is the USERDES
 
 ## Capabilities
 Persistent light/dark theme; responsive anchor navigation and mobile menu; searchable category filters; expandable project details; copy GitHub profile link. Optional live API fetching is omitted to keep the portfolio independent of rate limits.
+
+## Presentation preference
+The user requested a simple school-project portfolio with casual wording. Avoid marketing slogans, oversized editorial typography, and a professional agency presentation.

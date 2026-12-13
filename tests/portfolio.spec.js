@@ -28,7 +28,7 @@ test("filters, search, details, and persistent theme work", async ({
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("");
   await expect(
-    page.getByRole("heading", { name: "Thoughtful design. Purposeful code." }),
+    page.getByRole("heading", { name: "Hi, I’m Vince." }),
   ).toBeVisible();
   await expect(page.locator(".project-row")).toHaveCount(6);
   await page.getByRole("button", { name: "UI/UX", exact: true }).click();

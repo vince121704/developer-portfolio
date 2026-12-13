@@ -1,11 +1,11 @@
-# Portfolio visual system
+# School project portfolio
 
-Experience mode: let the projects lead. Use an editorial layout with a paper ground, deep green ink, generous separation, and large Manrope headings. DM Sans carries body copy. Fonts are bundled locally.
+The user explicitly requested a casual, straightforward school-project portfolio, with no agency or marketing treatment. Use ordinary headings and direct descriptions of class work.
 
-Process limitation: the Impeccable context launcher could not start because its engine was unavailable and its cache was not writable. The user received a compact direction question and confirmed the Give & Take content. The implementation followed the stated editorial direction without a concept roll, generated comp, or detector pass.
+The layout has a navy navigation bar, a short introduction, a two-column project grid, About and Skills, Contact, and a footer. No duplicate featured-project preview. Preserve the six real project screenshots, source links, and live demos.
 
-Light tokens: paper #f5f3eb; ink #232c27; muted #62675e; line #d5d8cd; green #295b40; soft #e9ece2. Dark tokens: paper #17231d; ink #eeeee3; muted #b2beb1; line #3b4c3f; green #c1dc94; soft #202f25.
+Typography: locally bundled DM Sans at 400, 500, 600, and 700. Desktop h1 42px, mobile h1 34px, section headings 27px. Maximum width 1080px. Mobile gutters 16px. Projects stack below 700px.
 
-Maximum content width 1200px. Mobile gutter 20px. Single-column projects below 600px. Desktop project rows pair typographic project artwork with descriptions. The hero and project rows display actual 1440 × 1000 browser screenshots captured from the live project URLs. See public/screenshots/sources.json for capture time and sources.
+Light tokens: page #f6f7f9, surface #fff, ink #252b33, muted #596270, line #d9dfe7, accent #285b9c, header #243d5b. Dark tokens: page #171c24, surface #202733, ink #edf1f7, muted #b6c1d0, line #414d5d, accent #a7c8f6, header #202e43.
 
-Project screenshots preserve the project’s original appearance and link to its live website. Controls use Lucide icons, visible keyboard focus, explicit names, and native details elements.
+Keep the persistent theme, filters, search, native project details, mobile menu, copy link feedback, keyboard focus, and reduced-motion behavior. Screenshots are from live projects; capture provenance lives in public/screenshots/sources.json.

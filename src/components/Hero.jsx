@@ -1,58 +1,16 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 export default function Hero() {
   return (
     <section className="hero shell">
-      <h1>
-        Thoughtful design.
-        <br />
-        <span>Purposeful code.</span>
-      </h1>
-      <div className="hero-top">
-        <p>Vince Andrew Lacuesta</p>
-        <p>
-          Student developer <span className="dot" /> Always learning
-        </p>
-      </div>
-      <div className="hero-bottom">
-        <p>
-          I build web experiences that bring people
-          <br className="desktop-break" /> and ideas together. One project at a
-          time.
-        </p>
-        <a className="button primary" href="#work">
-          Explore my work <ArrowDown size={19} />
-        </a>
-      </div>
-      <a
-        href="#work"
-        className="hero-project"
-        aria-label="Explore the featured Give and Take project"
-      >
-        <div className="hero-project-copy">
-          <h2>
-            Good things happen
-            <br />
-            when we share.
-          </h2>
-          <p>Give & Take — a peer-tutoring experience.</p>
-          <span className="inline-link">
-            Discover the project <ArrowUpRight size={18} />
-          </span>
-        </div>
-        <div className="hero-snapshot-frame">
-          <img
-            src={`${import.meta.env.BASE_URL}screenshots/give-take-react.png`}
-            alt="Live Give & Take React website showing tutor discovery and the APC campus"
-            width="1440"
-            height="1000"
-            fetchPriority="high"
-          />
-        </div>
+      <h1>Hi, I’m Vince.</h1>
+      <p className="hero-role">Vince Andrew Lacuesta · WEBPROG IT251</p>
+      <p>
+        I’m a student at Asia Pacific College learning web development. Here are
+        the projects and activities I’ve worked on for class.
+      </p>
+      <a className="button primary" href="#work">
+        View my projects <ArrowDown size={16} />
       </a>
-      <div className="hero-caption">
-        <span>Designed for people. Built for the web.</span>
-        <span>React / Vite / Tailwind CSS</span>
-      </div>
     </section>
   );
 }

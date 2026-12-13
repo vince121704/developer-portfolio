@@ -3,7 +3,7 @@ export default function Footer() {
   return (
     <footer className="shell footer">
       <a href="#" className="wordmark">
-        vince<span>.</span>
+        vxnce<span>.</span>
       </a>
       <p>© {new Date().getFullYear()} Vince Andrew Lacuesta</p>
       <a href="#">

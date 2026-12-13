@@ -5,15 +5,15 @@ export const profile = {
 };
 export const skills = [
   {
-    name: "Frontend",
+    name: "Web development",
     items: ["React", "JavaScript", "HTML & CSS", "Tailwind CSS"],
   },
   {
-    name: "Tools & workflow",
+    name: "Tools",
     items: ["Vite", "Git & GitHub", "GitHub Pages", "Responsive design"],
   },
   {
-    name: "Exploring",
+    name: "Currently learning",
     items: ["Supabase", "MySQL", "Flutter", "UI/UX design"],
   },
 ];
@@ -24,17 +24,15 @@ export const projects = [
     category: "React",
     type: "WEBPROG · React implementation",
     summary:
-      "A peer-tutoring website that connects the APC community through shared learning.",
+      "The React version of Give & Take, a peer-tutoring site for APC students.",
     tags: ["React", "Vite", "Tailwind CSS"],
     repo: "https://github.com/vince121704/give-and-take-react",
     live: "https://vince121704.github.io/give-and-take-react/",
-    image: "give-take.webp",
     problem:
       "Help students find peer support in a clear and approachable interface.",
     approach:
-      "Translate the Give & Take concept into reusable React components, with responsive pages and a consistent Tailwind CSS visual system.",
-    learning:
-      "Organizing a React application and turning a design concept into a usable web experience.",
+      "I rebuilt Give & Take with React components and styled the pages with Tailwind CSS.",
+    learning: "How to organize React components and pass data through props.",
   },
   {
     id: "activity-1",
@@ -42,15 +40,12 @@ export const projects = [
     category: "Web",
     type: "WEBPROG · Activity 1",
     summary:
-      "A personal weekend reflection presented as a simple, styled HTML page.",
+      "A short page about my weekend. This was my first activity using HTML and inline CSS.",
     tags: ["HTML", "Inline CSS"],
-    artTitle: "A weekend,\nin words.",
-    artCaption: "Activity 1 · HTML foundations",
     problem: "Present a personal reflection as a readable web page.",
     approach:
-      "Use headings, paragraphs, horizontal rules, and inline styles to organize the weekend story.",
-    learning:
-      "Building a first page with HTML structure and basic visual styling.",
+      "I used headings, paragraphs, horizontal rules, and inline CSS to format the page.",
+    learning: "HTML structure and basic CSS styling.",
     live: `${import.meta.env.BASE_URL}activities/activity-1/index.html`,
     repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-1",
   },
@@ -60,15 +55,12 @@ export const projects = [
     category: "Web",
     type: "WEBPROG · Activity 2",
     summary:
-      "A three-page personal site with a profile, skills, and contact information.",
+      "A personal site with three pages: my profile, skills, and contact information.",
     tags: ["HTML", "CSS", "Navigation"],
-    artTitle: "A little\nabout me.",
-    artCaption: "Activity 2 · A connected personal site",
     problem: "Organize personal information across a small website.",
     approach:
-      "Connect profile, skills, and contact pages with shared navigation and a common stylesheet.",
-    learning:
-      "Using external CSS and relative links to keep multiple pages consistent.",
+      "I linked the three pages together and used one stylesheet for all of them.",
+    learning: "How to use external CSS and relative links across pages.",
     live: `${import.meta.env.BASE_URL}activities/activity-2/index.html`,
     repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-2",
   },
@@ -78,16 +70,13 @@ export const projects = [
     category: "Web",
     type: "WEBPROG · Activity 3",
     summary:
-      "A newspaper-style blog with ten rhythm-game articles, a CSS Grid layout, and a mobile-friendly reading experience.",
+      "A blog about rhythm games with ten posts. I used CSS Grid and made the layout adjust for phones.",
     tags: ["HTML", "CSS Grid", "Responsive design"],
-    artTitle: "Find your\nrhythm.",
-    artCaption: "Activity 3 · Grid and mobile",
     problem:
       "Make a collection of rhythm-game articles easy to explore and read.",
     approach:
-      "Create Home, Articles, and About pages plus ten individual posts. Use CSS Grid for the article layout and a media query to stack it on mobile.",
-    learning:
-      "Building responsive editorial layouts and maintaining navigation across a larger set of pages.",
+      "I made Home, Articles, and About pages, plus ten posts. CSS Grid handles the article layout, and a media query stacks it on phones.",
+    learning: "CSS Grid, media queries, and navigation between pages.",
     live: `${import.meta.env.BASE_URL}activities/activity-3/index.html`,
     repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-3",
   },
@@ -97,16 +86,13 @@ export const projects = [
     category: "UI/UX",
     type: "WEBPROG · Activity 4 · USERDES project",
     summary:
-      "The Bootstrap version of the APC peer-tutoring project, with tutor discovery, booking screens, and student and tutor dashboards.",
+      "Give & Take using Bootstrap. It has tutor listings, booking screens, and dashboards with demo data.",
     tags: ["Bootstrap", "JavaScript", "UI/UX"],
-    artTitle: "Learn.\nShare. Grow.",
-    artCaption: "Activity 4 · Give & Take",
     problem:
       "Adapt the Give & Take tutoring experience into a responsive Bootstrap website.",
     approach:
-      "Combine Bootstrap navigation, forms, cards, and accordions with the APC visual identity. Browser storage simulates accounts, bookings, and messages; this is a frontend demonstration without a live backend.",
-    learning:
-      "Applying Bootstrap components while keeping a consistent user experience across tutoring workflows.",
+      "I used Bootstrap for the navigation, forms, cards, and accordions. Accounts, bookings, and messages use browser storage as a demo, without a live backend.",
+    learning: "How to use and customize Bootstrap components.",
     live: `${import.meta.env.BASE_URL}activities/activity-4/index.html`,
     repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-4",
   },
@@ -116,16 +102,13 @@ export const projects = [
     category: "Web",
     type: "WEBPROG · Activity 5",
     summary:
-      "A browser-based expense tracker with validated entries, category filters, title search, and persistent local storage.",
+      "A small expense tracker. You can add expenses, search and filter the list, and save entries in your browser.",
     tags: ["JavaScript", "localStorage", "Forms"],
-    artTitle: "Small spends.\nClear totals.",
-    artCaption: "Activity 5 · Everyday JavaScript",
     problem:
       "Track everyday expenses and see a running total of the currently visible records.",
     approach:
-      "Render expense objects dynamically, validate title and amount inputs, filter by category and search, and save entries locally. Format totals in Philippine pesos.",
-    learning:
-      "Combining DOM updates, event handlers, array methods, validation, and browser storage in one small application.",
+      "JavaScript builds the list, checks inputs, and handles the filters. Entries are saved in localStorage and totals are shown in pesos.",
+    learning: "DOM updates, array methods, form validation, and localStorage.",
     live: `${import.meta.env.BASE_URL}activities/activity-5/index.html`,
     repo: "https://github.com/vince121704/developer-portfolio/tree/main/public/activities/activity-5",
   },
