@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, Search } from "lucide-react";
 import { projects } from "../data";
-const categories = ["All", "React", "UI/UX", "Web"];
 function Project({ project }) {
   const {
     title,
@@ -69,18 +68,15 @@ function Project({ project }) {
   );
 }
 export default function Projects() {
-  const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
   const filtered = useMemo(
     () =>
-      projects.filter(
-        (p) =>
-          (category === "All" || p.category === category) &&
-          `${p.title} ${p.summary} ${p.tags.join(" ")}`
-            .toLowerCase()
-            .includes(query.toLowerCase().trim()),
+      projects.filter((p) =>
+        `${p.title} ${p.summary} ${p.tags.join(" ")}`
+          .toLowerCase()
+          .includes(query.toLowerCase().trim()),
       ),
-    [category, query],
+    [query],
   );
   return (
     <section id="work" className="section shell">
@@ -92,18 +88,6 @@ export default function Projects() {
         </p>
       </div>
       <div className="filter-bar">
-        <div className="filters" aria-label="Filter projects">
-          {categories.map((c) => (
-            <button
-              key={c}
-              aria-pressed={category === c}
-              className={category === c ? "active" : ""}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
         <label className="search">
           <Search size={17} />
           <span className="sr-only">Search projects</span>
@@ -126,15 +110,14 @@ export default function Projects() {
       {!filtered.length && (
         <div className="empty">
           <h3>No projects found.</h3>
-          <p>Try a different search or clear the filters.</p>
+          <p>Try another project name.</p>
           <button
             className="button"
             onClick={() => {
               setQuery("");
-              setCategory("All");
             }}
           >
-            Reset filters
+            Clear search
           </button>
         </div>
       )}

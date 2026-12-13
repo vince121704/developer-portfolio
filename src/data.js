@@ -2,6 +2,8 @@ export const profile = {
   name: "Vince Andrew Lacuesta",
   github: "https://github.com/vince121704",
   username: "vince121704",
+  email: "vrlacuesta@student.apc.edu.ph",
+  linkedin: "https://www.linkedin.com/in/vince-andrew-lacuesta-15b032250/",
 };
 export const skills = [
   {
@@ -21,7 +23,6 @@ export const projects = [
   {
     id: "give-take-react",
     title: "Give & Take",
-    category: "React",
     type: "WEBPROG · React implementation",
     summary:
       "The React version of Give & Take, a peer-tutoring site for APC students.",
@@ -37,7 +38,6 @@ export const projects = [
   {
     id: "activity-1",
     title: "What I Did This Weekend",
-    category: "Web",
     type: "WEBPROG · Activity 1",
     summary:
       "A short page about my weekend. This was my first activity using HTML and inline CSS.",
@@ -52,7 +52,6 @@ export const projects = [
   {
     id: "activity-2",
     title: "Personal Profile",
-    category: "Web",
     type: "WEBPROG · Activity 2",
     summary:
       "A personal site with three pages: my profile, skills, and contact information.",
@@ -67,7 +66,6 @@ export const projects = [
   {
     id: "activity-3",
     title: "Rhythm Game Blog",
-    category: "Web",
     type: "WEBPROG · Activity 3",
     summary:
       "A blog about rhythm games with ten posts. I used CSS Grid and made the layout adjust for phones.",
@@ -83,7 +81,6 @@ export const projects = [
   {
     id: "activity-4",
     title: "Give & Take — Bootstrap",
-    category: "UI/UX",
     type: "WEBPROG · Activity 4 · USERDES project",
     summary:
       "Give & Take using Bootstrap. It has tutor listings, booking screens, and dashboards with demo data.",
@@ -99,7 +96,6 @@ export const projects = [
   {
     id: "activity-5",
     title: "Mini Expense Tracker",
-    category: "Web",
     type: "WEBPROG · Activity 5",
     summary:
       "A small expense tracker. You can add expenses, search and filter the list, and save entries in your browser.",

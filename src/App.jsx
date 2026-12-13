@@ -7,7 +7,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 export default function App() {
   const [theme, setTheme] = useState(
-    () => document.documentElement.dataset.theme || "light",
+    () => document.documentElement.dataset.theme || "dark",
   );
   useEffect(() => {
     document.documentElement.dataset.theme = theme;

@@ -25,13 +25,13 @@ pnpm preview
 
 `src/main.jsx` mounts the app. `src/App.jsx` composes the page and owns the theme. Navbar, Hero, Projects, About, Contact, and Footer live in `src/components/`. Projects, skills, and navigation entries use object arrays, `.map()`, stable keys, and destructured props.
 
-`App.jsx` uses `useState` and `useEffect` to update the theme and persist it in localStorage. The small initializer in `index.html` restores the saved preference before React renders, falling back to the system preference. Storage failures are handled so theme switching still works.
+`App.jsx` uses `useState` and `useEffect` to update the theme and persist it in localStorage. The small initializer in `index.html` restores the saved preference before React renders, defaulting to dark when no choice has been saved. Storage failures are handled so theme switching still works.
 
-`Projects.jsx` combines category selection and controlled search input with `useMemo`. Both conditions must match, and a reset action handles an empty result. Native `<details>` elements expose the goal, approach, and learning notes for each project.
+`Projects.jsx` uses a controlled search input and `useMemo` to search project titles, descriptions, and technology tags. A clear-search action handles empty results. Native `<details>` elements expose the goal, approach, and learning notes for each project.
 
-`Navbar.jsx` uses state for the mobile menu. Anchor links provide section navigation without requiring server-side routing. `Contact.jsx` copies the GitHub profile URL, handles clipboard failures, and uses `useRef` and an effect cleanup for the feedback timer. Contact is through GitHub; no email-delivery service is configured.
+`Navbar.jsx` uses state for the mobile menu. Anchor links provide section navigation without requiring server-side routing. `Contact.jsx` maps a list of direct school-email, GitHub, and LinkedIn links. The email link opens the visitor’s email app; there is no contact-form backend.
 
-Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Utility classes handle shared flex, spacing, wrapping, and screen-reader-only labels. Custom CSS supplies the visual system, responsive compositions, and theme tokens. The page uses Arial; the remaining icons come from Lucide. The featured preview and project panels use actual screenshots captured from the live sites. Re-capture with `node scripts/capture-projects.mjs` (Microsoft Edge required); provenance is stored in `public/screenshots/sources.json`.
+Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Utility classes handle shared flex, spacing, wrapping, and screen-reader-only labels. Custom CSS supplies the visual system, responsive compositions, and theme tokens. The page uses Arial; the remaining icons come from Lucide. The project panels use actual screenshots captured from the live sites. Re-capture with `node scripts/capture-projects.mjs` (Microsoft Edge required); provenance is stored in `public/screenshots/sources.json`.
 
 ## Requirement map
 
@@ -42,7 +42,7 @@ Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Uti
 | Arrays, maps, stable keys | src/data.js, Projects.jsx, About.jsx, Navbar.jsx |
 | Props destructuring | Navbar({ theme, onToggleTheme }), Project({ project }) |
 | Persistent theme | App.jsx and index.html |
-| Multiple interactions | Category filters, search, project details, mobile menu, copy link |
+| Multiple interactions | Search, project details, mobile menu |
 | Section navigation | #work, #about, #contact anchors |
 | USERDES / WEBPROG projects | Give & Take Bootstrap (Activity 4) and React implementation |
 | Responsive UI | Mobile, tablet, and desktop layouts; reduced-motion support |
@@ -50,7 +50,7 @@ Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Uti
 
 ## Checks
 
-Browser tests cover filters, search, empty results, expanded details, theme persistence, mobile navigation, JavaScript errors, and horizontal overflow at 375px, 768px, and 1440px. Screenshots include both themes. Tests use a local Microsoft Edge installation; change `launchOptions.executablePath` in `playwright.config.js` for another OS or browser installation.
+Browser tests cover contact links, default dark theme, search, empty results, expanded details, theme persistence, mobile navigation, JavaScript errors, and horizontal overflow at 375px, 768px, and 1440px. Screenshots include both themes. Tests use a local Microsoft Edge installation; change `launchOptions.executablePath` in `playwright.config.js` for another OS or browser installation.
 
 ```sh
 pnpm exec playwright test
@@ -65,7 +65,7 @@ The optional live GitHub API feature is not included; project content is bundled
 
 ## Update content
 
-Edit `src/data.js` to update project descriptions, technology lists, and project links. Personal introduction copy is in Hero.jsx and About.jsx. Only a supplied GitHub profile is listed; add an email or LinkedIn link when available.
+Edit `src/data.js` to update project descriptions, technology lists, and project links. Personal introduction copy is in Hero.jsx and About.jsx. The supplied school email and LinkedIn URL are stored in the profile object in src/data.js.
 
 ## Coursework demos
 

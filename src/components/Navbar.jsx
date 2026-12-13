@@ -22,14 +22,6 @@ export default function Navbar({ theme, onToggleTheme }) {
               {label}
             </a>
           ))}
-          <a
-            className="github-link"
-            href="https://github.com/vince121704"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub
-          </a>
         </nav>
         <div className="flex items-center gap-2">
           <button

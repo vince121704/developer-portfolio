@@ -5,6 +5,7 @@ test("requested activities and navigation branding are present", async ({
   baseURL,
 }) => {
   await page.goto("");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("link", { name: "vxnce home" })).toBeVisible();
   await expect(page.locator(".project-row")).toHaveCount(6);
   await expect(
@@ -12,6 +13,18 @@ test("requested activities and navigation branding are present", async ({
   ).toHaveCount(0);
   await expect(
     page.locator(".project-row").filter({ hasText: "Supabase" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("link", { name: "vrlacuesta@student.apc.edu.ph" }),
+  ).toHaveAttribute("href", "mailto:vrlacuesta@student.apc.edu.ph");
+  await expect(
+    page.getByRole("link", { name: "LinkedIn", exact: true }),
+  ).toHaveAttribute(
+    "href",
+    "https://www.linkedin.com/in/vince-andrew-lacuesta-15b032250/",
+  );
+  await expect(
+    page.getByRole("button", { name: "All", exact: true }),
   ).toHaveCount(0);
   for (let activity = 1; activity <= 5; activity++) {
     const response = await request.get(
@@ -21,9 +34,7 @@ test("requested activities and navigation branding are present", async ({
     expect(await response.text()).toMatch(/<html[\s>]/i);
   }
 });
-test("filters, search, details, and persistent theme work", async ({
-  page,
-}) => {
+test("search, details, and persistent theme work", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("");
@@ -31,17 +42,17 @@ test("filters, search, details, and persistent theme work", async ({
     page.getByRole("heading", { name: "Hi, I’m Vince." }),
   ).toBeVisible();
   await expect(page.locator(".project-row")).toHaveCount(6);
-  await page.getByRole("button", { name: "UI/UX", exact: true }).click();
+  await page.getByRole("searchbox").fill("Bootstrap");
   await expect(page.locator(".project-row")).toHaveCount(1);
   await expect(
     page.getByRole("heading", { name: /Give & Take.*Bootstrap/ }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("searchbox").fill("");
   await page.getByRole("searchbox").fill("not-a-project");
   await expect(
     page.getByRole("heading", { name: "No projects found." }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Reset filters" }).click();
+  await page.getByRole("button", { name: "Clear search" }).click();
   await page.locator("summary").first().click();
   await expect(page.locator("details").first()).toHaveAttribute("open", "");
   const original = await page.locator("html").getAttribute("data-theme");

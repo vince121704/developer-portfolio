@@ -1,44 +1,32 @@
-import { ArrowUpRight, Check, Copy, Github } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { profile } from "../data";
+
+const links = [
+  { label: profile.email, href: `mailto:${profile.email}` },
+  { label: "GitHub", href: profile.github },
+  { label: "LinkedIn", href: profile.linkedin },
+];
+
 export default function Contact() {
-  const [status, setStatus] = useState("");
-  const timer = useRef();
-  useEffect(() => () => clearTimeout(timer.current), []);
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText("https://github.com/vince121704");
-      setStatus("copied");
-    } catch {
-      setStatus("failed");
-    }
-    clearTimeout(timer.current);
-    timer.current = setTimeout(() => setStatus(""), 3500);
-  }
   return (
     <section id="contact" className="section shell contact-section">
-      <div>
-        <h2>Contact</h2>
-        <p>If you want to see more of my work, here’s my GitHub.</p>
-      </div>
-      <div className="contact-actions">
-        <a
-          className="button primary"
-          href="https://github.com/vince121704"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github size={20} /> My GitHub <ArrowUpRight size={18} />
-        </a>
-        <button className="copy-button" onClick={copy}>
-          {status === "copied" ? <Check size={16} /> : <Copy size={16} />}{" "}
-          {status === "copied" ? "Profile link copied" : "Copy profile link"}
-        </button>
-        <p className="copy-status" role="status">
-          {status === "failed"
-            ? "Copy unavailable. Use the GitHub link above."
-            : ""}
-        </p>
-      </div>
+      <h2>Contact</h2>
+      <p>
+        You can email me at my school address or find me on GitHub and LinkedIn.
+      </p>
+      <ul className="contact-links">
+        {links.map(({ label, href }) => (
+          <li key={href}>
+            <a
+              href={href}
+              {...(href.startsWith("https:")
+                ? { target: "_blank", rel: "noreferrer" }
+                : {})}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
