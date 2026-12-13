@@ -58,6 +58,9 @@ for (const width of [375, 768, 1440]) {
   }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("");
+    await page.addStyleTag({
+      content: "html { scroll-behavior: auto !important; }",
+    });
     await page.evaluate(() => document.fonts.ready);
     for (const image of await page.locator("main img").all()) {
       await image.scrollIntoViewIfNeeded();
