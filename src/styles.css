@@ -918,6 +918,37 @@ dd {
 .activity-art-title {
   white-space: pre-line;
 }
+.project-snapshot {
+  display: block;
+  align-self: start;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.project-snapshot img,
+.hero-snapshot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.44;
+  object-fit: cover;
+  object-position: top;
+}
+.hero-project {
+  padding: 36px;
+  min-height: 0;
+}
+.hero-snapshot-frame {
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 12px 30px #243c2d26;
+}
+@media (max-width: 600px) {
+  .hero-project {
+    padding: 24px;
+    max-height: none;
+  }
+}
 .art-activity-1 {
   background: #e9decb;
   color: #4b4032;

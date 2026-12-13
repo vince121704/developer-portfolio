@@ -35,35 +35,18 @@ export default function Hero() {
             when we share.
           </h2>
           <p>Give & Take — a peer-tutoring experience.</p>
-          <p className="preview-disclosure">Stylized concept preview</p>
           <span className="inline-link">
             Discover the project <ArrowUpRight size={18} />
           </span>
         </div>
-        <div className="project-preview">
-          <div className="preview-toolbar">
-            <span />
-            <span />
-            <span />
-            <p>give & take</p>
-          </div>
-          <div className="preview-content">
-            <span className="preview-brand">
-              give<span>&</span>take
-            </span>
-            <p className="preview-small">A community that learns together.</p>
-            <h3>
-              A little help.
-              <br />A lot of possibility.
-            </h3>
-            <span className="preview-cta">
-              Find your learning partner <ArrowUpRight size={13} />
-            </span>
-            <div className="preview-bottom">
-              <span>Learn something new.</span>
-              <span>Share what you know.</span>
-            </div>
-          </div>
+        <div className="hero-snapshot-frame">
+          <img
+            src={`${import.meta.env.BASE_URL}screenshots/give-take-react.png`}
+            alt="Live Give & Take React website showing tutor discovery and the APC campus"
+            width="1440"
+            height="1000"
+            fetchPriority="high"
+          />
         </div>
       </a>
       <div className="hero-caption">

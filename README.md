@@ -31,7 +31,7 @@ pnpm preview
 
 `Navbar.jsx` uses state for the mobile menu. Anchor links provide section navigation without requiring server-side routing. `Contact.jsx` copies the GitHub profile URL, handles clipboard failures, and uses `useRef` and an effect cleanup for the feedback timer. Contact is through GitHub; no email-delivery service is configured.
 
-Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Utility classes handle shared flex, spacing, wrapping, and screen-reader-only labels. Custom CSS supplies the visual system, responsive compositions, and theme tokens. Fonts are self-hosted through Fontsource; icons come from Lucide. The featured project preview and project artwork are stylized typography, not screenshots of the linked sites.
+Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Utility classes handle shared flex, spacing, wrapping, and screen-reader-only labels. Custom CSS supplies the visual system, responsive compositions, and theme tokens. Fonts are self-hosted through Fontsource; icons come from Lucide. The featured preview and project panels use actual screenshots captured from the live sites. Re-capture with `node scripts/capture-projects.mjs` (Microsoft Edge required); provenance is stored in `public/screenshots/sources.json`.
 
 ## Requirement map
 

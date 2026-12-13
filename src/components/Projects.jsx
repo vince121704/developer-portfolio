@@ -17,21 +17,21 @@ function Project({ project }) {
   } = project;
   return (
     <article className="project-row">
-      <div className={`project-art art-${id}`} aria-hidden="true">
-        {id === "give-take-react" ? (
-          <>
-            <strong>
-              give<span>&</span>take
-            </strong>
-            <span className="art-foot">A little help goes a long way.</span>
-          </>
-        ) : (
-          <>
-            <strong className="activity-art-title">{project.artTitle}</strong>
-            <span className="art-foot">{project.artCaption}</span>
-          </>
-        )}
-      </div>
+      <a
+        className="project-snapshot"
+        href={live}
+        target="_blank"
+        rel="noreferrer"
+        aria-label={`Open ${title} live website`}
+      >
+        <img
+          src={`${import.meta.env.BASE_URL}screenshots/${id}.png`}
+          alt={`${title} — screenshot of the live project`}
+          width="1440"
+          height="1000"
+          loading="lazy"
+        />
+      </a>
       <div className="project-copy">
         <h3>{title}</h3>
         <p className="project-type">{type}</p>

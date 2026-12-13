@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-12-13T12:59:07.102Z",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "projects": [
+    {
+      "id": "give-take-react",
+      "url": "https://vince121704.github.io/give-and-take-react/"
+    },
+    {
+      "id": "activity-1",
+      "url": "https://vince121704.github.io/developer-portfolio/activities/activity-1/index.html"
+    },
+    {
+      "id": "activity-2",
+      "url": "https://vince121704.github.io/developer-portfolio/activities/activity-2/index.html"
+    },
+    {
+      "id": "activity-3",
+      "url": "https://vince121704.github.io/developer-portfolio/activities/activity-3/index.html"
+    },
+    {
+      "id": "activity-4",
+      "url": "https://vince121704.github.io/developer-portfolio/activities/activity-4/index.html"
+    },
+    {
+      "id": "activity-5",
+      "url": "https://vince121704.github.io/developer-portfolio/activities/activity-5/index.html"
+    }
+  ]
+}
