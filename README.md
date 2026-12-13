@@ -10,7 +10,7 @@ This portfolio is a React single-page application. Vite handles JSX and bundles 
 
 - `Navbar` contains the navigation links, mobile menu, and theme button.
 - `Hero` contains the introduction and the link to the projects section.
-- `Projects` shows the project screenshots, descriptions, technology tags, and links.
+- `Projects` shows the project screenshots, descriptions, and links.
 - `About` contains the background information and skills.
 - `Contact` shows the school email, GitHub, and LinkedIn links.
 - `Footer` contains the vxnce text and the back-to-top link.
@@ -41,7 +41,7 @@ filtered.map((project) => (
 ))
 ```
 
-The project ID is the unique key. `Project({ project })` receives the object through props, then destructures the title, description, tags, and links. The tags also use `.map()` with a key for each item. `About.jsx` follows the same pattern for the skill groups and their lists.
+The project ID is the unique key. `Project({ project })` receives the object through props, then destructures the title, description, and links. Technology names remain in the data for search but are not displayed as separate labels. `About.jsx` follows the same pattern for the skill groups and their lists.
 
 ## Project search
 

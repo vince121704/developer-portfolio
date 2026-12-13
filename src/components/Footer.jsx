@@ -5,7 +5,6 @@ export default function Footer() {
       <a href="#" className="wordmark">
         vxnce
       </a>
-      <p>vxnce</p>
       <a href="#">
         Back to top <ArrowUp size={16} />
       </a>

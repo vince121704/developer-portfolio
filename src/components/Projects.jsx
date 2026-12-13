@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { projects } from "../data";
 function Project({ project }) {
-  const { title, type, summary, tags, repo, live, id } = project;
+  const { title, type, summary, repo, live, id } = project;
   return (
     <article className="project-row">
       <a
@@ -24,11 +24,6 @@ function Project({ project }) {
         <h3>{title}</h3>
         <p className="project-type">{type}</p>
         <p>{summary}</p>
-        <ul className="tags" aria-label="Technologies">
-          {tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
         <div className="flex flex-wrap gap-5 project-links">
           {live && (
             <a href={live} target="_blank" rel="noreferrer">

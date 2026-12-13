@@ -11,3 +11,5 @@ Dark is the default, with a small persistent light/dark toggle retained at the u
 Dark palette: background #171b21, surfaces #202630, text #e6e9ed, secondary text #acb5c0, borders #3a4553, links #a5c8f2, header #202832.
 
 Project rows have no More info section. Use dashes in metadata and simple language/framework tags.
+
+The footer has one bold vxnce wordmark centered across the content width, with Back to top on the right. Separate project technology labels are not displayed.
