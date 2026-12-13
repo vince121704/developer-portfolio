@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowUpRight, ArrowDown, Search } from "lucide-react";
+import { ArrowDown, Search } from "lucide-react";
 import { projects } from "../data";
 const categories = ["All", "React", "UI/UX", "Web"];
 function Project({ project }) {
@@ -44,16 +44,16 @@ function Project({ project }) {
         <div className="flex flex-wrap gap-5 project-links">
           {live && (
             <a href={live} target="_blank" rel="noreferrer">
-              Live website <ArrowUpRight size={16} />
+              Open project
             </a>
           )}
           <a href={repo} target="_blank" rel="noreferrer">
-            Source code <ArrowUpRight size={16} />
+            View code
           </a>
         </div>
         <details>
           <summary>
-            More about this project <ArrowDown size={15} />
+            More info <ArrowDown size={15} />
           </summary>
           <dl>
             <dt>What it’s for</dt>
@@ -87,8 +87,8 @@ export default function Projects() {
       <div className="section-heading">
         <h2>My projects</h2>
         <p>
-          These are my WEBPROG activities. You can open each website or check
-          the code.
+          Here are my WEBPROG activities. Click a project to try it, or view the
+          code.
         </p>
       </div>
       <div className="filter-bar">
@@ -126,7 +126,7 @@ export default function Projects() {
       {!filtered.length && (
         <div className="empty">
           <h3>No projects found.</h3>
-          <p>Try another keyword or explore all of my work.</p>
+          <p>Try a different search or clear the filters.</p>
           <button
             className="button"
             onClick={() => {

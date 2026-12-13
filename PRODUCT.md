@@ -14,3 +14,5 @@ Persistent light/dark theme; responsive anchor navigation and mobile menu; searc
 
 ## Presentation preference
 The user requested a simple school-project portfolio with casual wording. Avoid marketing slogans, oversized editorial typography, and a professional agency presentation.
+
+The user further clarified that the design should look beginner-made: basic layout and controls with casual wording, while keeping the assignment features working.

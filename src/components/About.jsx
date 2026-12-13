@@ -4,13 +4,12 @@ export default function About() {
     <section id="about" className="shell about-section">
       <h2>About me</h2>
       <p>
-        I’m Vince Andrew Lacuesta, a student at Asia Pacific College. I’m
-        learning HTML, CSS, JavaScript, and React through our WEBPROG
-        activities.
+        I’m still learning how to make websites. So far, I’ve used HTML, CSS,
+        JavaScript, and React in our activities.
       </p>
       <p>
-        This portfolio puts my class projects in one place, from a basic HTML
-        page to the React version of Give & Take.
+        I made this site to keep my work in one place. Some projects are pretty
+        simple, but each one helped me learn something new.
       </p>
       <h3 className="skills-heading">Skills and tools</h3>
       <div className="skills">

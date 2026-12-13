@@ -18,7 +18,7 @@ export default function Contact() {
     <section id="contact" className="section shell contact-section">
       <div>
         <h2>Contact</h2>
-        <p>You can find my projects and get in touch through GitHub.</p>
+        <p>If you want to see more of my work, here’s my GitHub.</p>
       </div>
       <div className="contact-actions">
         <a

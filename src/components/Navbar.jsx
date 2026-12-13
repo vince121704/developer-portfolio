@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 const links = [
   { id: "work", label: "Work" },
   { id: "about", label: "About" },
@@ -29,16 +28,16 @@ export default function Navbar({ theme, onToggleTheme }) {
             target="_blank"
             rel="noreferrer"
           >
-            GitHub <ArrowUpRight size={15} />
+            GitHub
           </a>
         </nav>
         <div className="flex items-center gap-2">
           <button
-            className="icon-button"
+            className="icon-button theme-button"
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
           >
-            {theme === "light" ? <Moon size={19} /> : <Sun size={19} />}
+            {theme === "light" ? "Dark mode" : "Light mode"}
           </button>
           <button
             className="icon-button menu-button"
@@ -47,7 +46,7 @@ export default function Navbar({ theme, onToggleTheme }) {
             aria-controls="main-navigation"
             onClick={() => setOpen((v) => !v)}
           >
-            {open ? <X /> : <Menu />}
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>

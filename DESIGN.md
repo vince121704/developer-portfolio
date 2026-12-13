@@ -1,11 +1,9 @@
-# School project portfolio
+# Beginner-style school portfolio
 
-The user explicitly requested a casual, straightforward school-project portfolio, with no agency or marketing treatment. Use ordinary headings and direct descriptions of class work.
+The user wants a casual portfolio that looks like a beginner made it for school. Use Arial, normal text sizes, a light-blue header, basic underlined links, rectangular buttons, and a simple single-column project list. Desktop projects place a screenshot next to the description; on phones they stack. Do not add branding slogans, decorative artwork, animations, or duplicate featured previews.
 
-The layout has a navy navigation bar, a short introduction, a two-column project grid, About and Skills, Contact, and a footer. No duplicate featured-project preview. Preserve the six real project screenshots, source links, and live demos.
+The intro is centered and keeps the requested full name, IT251, Web Programming, SoCIT, and Asia Pacific College details. Descriptions use short, casual sentences. Preserve all six real project screenshots and the existing assignment features.
 
-Typography: locally bundled DM Sans at 400, 500, 600, and 700. Desktop h1 42px, mobile h1 34px, section headings 27px. Maximum width 1080px. Mobile gutters 16px. Projects stack below 700px.
+Content width: 960px. H1: 32px desktop, 28px mobile. Body: 16px. Border: 1px #bbbbbb. Main background: white. Header: #dbeafa. Text: #222222. Links: #174c9b. Dark theme uses #202020, #2b2b2b, #eeeeee, #cccccc, #686868, #a9ceff, and #2c3c50. Mobile breakpoint: 700px.
 
-Light tokens: page #f6f7f9, surface #fff, ink #252b33, muted #596270, line #d9dfe7, accent #285b9c, header #243d5b. Dark tokens: page #171c24, surface #202733, ink #edf1f7, muted #b6c1d0, line #414d5d, accent #a7c8f6, header #202e43.
-
-Keep the persistent theme, filters, search, native project details, mobile menu, copy link feedback, keyboard focus, and reduced-motion behavior. Screenshots are from live projects; capture provenance lives in public/screenshots/sources.json.
+Theme persistence, filters, search, details, mobile navigation, clipboard feedback, keyboard focus, and actual live-site screenshots remain functional. The styling is deliberately basic; functionality and readability must stay intact.
