@@ -901,3 +901,17 @@ dd {
     transition: none !important;
   }
 }
+.hero-top {
+  margin-top: 25px;
+}
+.hero-project .preview-disclosure {
+  margin-top: 8px;
+  font-size: 11px;
+}
+.project-art {
+  justify-content: center;
+  gap: 36px;
+}
+.project-copy .project-type {
+  margin-bottom: 12px;
+}

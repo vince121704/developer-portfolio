@@ -20,7 +20,6 @@ function Project({ project }) {
       <div className={`project-art art-${id}`} aria-hidden="true">
         {id === "give-take-react" ? (
           <>
-            <span className="art-label">PEER LEARNING, REIMAGINED</span>
             <strong>
               give<span>&</span>take
             </strong>
@@ -28,7 +27,6 @@ function Project({ project }) {
           </>
         ) : id === "give-take-userdes" ? (
           <>
-            <span className="art-label">MADE FOR THE APC COMMUNITY</span>
             <strong>
               Better
               <br />
@@ -38,19 +36,21 @@ function Project({ project }) {
           </>
         ) : (
           <>
-            <span className="art-label">EXPLORING THE WEB</span>
             <strong>
               Geo
               <br />
-              Master<span>↗</span>
+              Master
+              <span>
+                <ArrowUpRight size={40} />
+              </span>
             </strong>
             <span className="art-foot">An experiment in HTML.</span>
           </>
         )}
       </div>
       <div className="project-copy">
-        <p className="project-type">{type}</p>
         <h3>{title}</h3>
+        <p className="project-type">{type}</p>
         <p>{summary}</p>
         <ul className="tags" aria-label="Technologies">
           {tags.map((tag) => (

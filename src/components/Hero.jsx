@@ -2,17 +2,17 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 export default function Hero() {
   return (
     <section className="hero shell">
+      <h1>
+        Thoughtful design.
+        <br />
+        <span>Purposeful code.</span>
+      </h1>
       <div className="hero-top">
         <p>Vince Andrew Lacuesta</p>
         <p>
           Student developer <span className="dot" /> Always learning
         </p>
       </div>
-      <h1>
-        Thoughtful design.
-        <br />
-        <span>Purposeful code.</span>
-      </h1>
       <div className="hero-bottom">
         <p>
           I build web experiences that bring people
@@ -29,13 +29,13 @@ export default function Hero() {
         aria-label="Explore the featured Give and Take project"
       >
         <div className="hero-project-copy">
-          <span className="feature-tag">Featured project</span>
           <h2>
             Good things happen
             <br />
             when we share.
           </h2>
           <p>Give & Take — a peer-tutoring experience.</p>
+          <p className="preview-disclosure">Stylized concept preview</p>
           <span className="inline-link">
             Discover the project <ArrowUpRight size={18} />
           </span>
