@@ -14,10 +14,10 @@
     },
     {
       "id": "iotsysm",
-      "url": "https://vince121704.github.io/iotsysm/",
+      "url": "https://vince121704.github.io/vxnceportfolio/byteme.html",
       "repo": "https://github.com/vince121704/iotsysm",
-      "note": "Actual public SmartFarm Pro dashboard.",
-      "title": "React App"
+      "note": "Actual showcase dashboard with explicitly labeled sample data and selectable scenarios.",
+      "title": "ByteMe Smart Farm - Showcase"
     }
   ]
 }

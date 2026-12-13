@@ -95,9 +95,9 @@ export const projects = [
     title: "ByteMe Smart Farm",
     type: "IoT systems - iotsysm",
     summary:
-      "A farm-monitoring dashboard for viewing sensor readings and checking which field nodes are online.",
+      "A farm-monitoring dashboard for four field nodes. This showcase uses sample readings so you can try normal, hot, and dry conditions without connected sensors.",
     tags: ["React", "JavaScript", "IoT"],
     repo: "https://github.com/vince121704/iotsysm",
-    live: "https://vince121704.github.io/iotsysm/",
+    live: `${import.meta.env.BASE_URL}byteme.html`,
   },
 ];
