@@ -1,27 +1,32 @@
 ## Run locally
 
-Install Node.js 22, then open a terminal and run:
+Install Git and Node.js 22 LTS (22.12 or newer). Open a terminal in the folder where you want to save the project:
 
 ```sh
 git clone https://github.com/vince121704/vxnceportfolio.git
 cd vxnceportfolio
-npm install -g pnpm@11.25.0
-pnpm install --frozen-lockfile
-pnpm dev
+npx --yes pnpm@11.25.0 install --frozen-lockfile
+npx --yes pnpm@11.25.0 dev
 ```
 
-Open the URL printed by Vite, normally:
+Keep the terminal running and open the URL printed by Vite, including `/vxnceportfolio/`. The default is:
 
 http://127.0.0.1:5173/vxnceportfolio/
+
+If port 5173 is already in use, Vite prints a different port. Use that address. Press `Ctrl+C` in the terminal to stop the server.
+
+If you already cloned the repository, open a terminal inside `vxnceportfolio`, run `git pull`, and run the install and dev commands above. Do not open `index.html` directly.
 
 To preview the production build locally:
 
 ```sh
-pnpm build
-pnpm preview
+npx --yes pnpm@11.25.0 build
+npx --yes pnpm@11.25.0 preview
 ```
 
 Open the preview URL printed in the terminal, including `/vxnceportfolio/`.
+
+GeoMaster is at `/vxnceportfolio/activities/geomaster/index.html`. The ByteMe sample-data showcase is at `/vxnceportfolio/byteme.html`. Both work through the Vite server and on GitHub Pages.
 
 ## Deploy to GitHub Pages
 
