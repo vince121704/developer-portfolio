@@ -1,0 +1,77 @@
+import { test, expect } from "@playwright/test";
+test("filters, search, details, and persistent theme work", async ({
+  page,
+}) => {
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("");
+  await expect(
+    page.getByRole("heading", { name: "Thoughtful design. Purposeful code." }),
+  ).toBeVisible();
+  await expect(page.locator(".project-row")).toHaveCount(3);
+  await page.getByRole("button", { name: "UI/UX", exact: true }).click();
+  await expect(page.locator(".project-row")).toHaveCount(1);
+  await expect(
+    page.getByRole("heading", { name: "Learning, together." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "All", exact: true }).click();
+  await page.getByRole("searchbox").fill("not-a-project");
+  await expect(
+    page.getByRole("heading", { name: "No projects found." }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Reset filters" }).click();
+  await page.locator("summary").first().click();
+  await expect(page.locator("details").first()).toHaveAttribute("open", "");
+  const original = await page.locator("html").getAttribute("data-theme");
+  await page.getByRole("button", { name: /Switch to .* mode/ }).click();
+  const changed = original === "light" ? "dark" : "light";
+  await expect(page.locator("html")).toHaveAttribute("data-theme", changed);
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", changed);
+  expect(errors).toEqual([]);
+});
+for (const width of [375, 768, 1440]) {
+  test(`layout at ${width}px has no overflow and navigation works`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await page.goto("");
+    await page.evaluate(() => document.fonts.ready);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    if (width < 600) {
+      await page.getByRole("button", { name: "Open menu" }).click();
+      await page
+        .getByRole("navigation")
+        .getByRole("link", { name: "About", exact: true })
+        .click();
+      await expect(
+        page.getByRole("button", { name: "Open menu" }),
+      ).toHaveAttribute("aria-expanded", "false");
+    }
+    await page.evaluate(() => {
+      document.activeElement.blur();
+      document.documentElement.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+    });
+    await page.screenshot({
+      path: `../../work/portfolio-${width}.png`,
+      fullPage: true,
+      animations: "disabled",
+    });
+    await page.getByRole("button", { name: /Switch to .* mode/ }).click();
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    await page.screenshot({
+      path: `../../work/portfolio-${width}-alternate.png`,
+      fullPage: true,
+      animations: "disabled",
+    });
+  });
+}
