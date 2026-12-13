@@ -87,8 +87,8 @@ export default function Projects() {
       <div className="section-heading">
         <h2>My projects</h2>
         <p>
-          These are my WEBPROG activities and Give & Take projects. You can open
-          each website or check the code.
+          These are my WEBPROG activities. You can open each website or check
+          the code.
         </p>
       </div>
       <div className="filter-bar">
