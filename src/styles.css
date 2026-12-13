@@ -474,3 +474,46 @@ h2 {
   line-height: 1.8;
   margin-top: 3px;
 }
+
+@keyframes arrive {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes star-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+.hero > * {
+  animation: arrive 650ms ease-out both;
+}
+.hero > h1 { animation-delay: 80ms; }
+.hero > p { animation-delay: 160ms; }
+.hero > .button { animation-delay: 240ms; }
+.star-button .hero-star {
+  animation: star-float 4s ease-in-out infinite;
+  transition: transform 650ms ease, filter 250ms ease;
+}
+[data-theme="light"] .star-button .hero-star { transform: rotate(180deg); }
+.star-button:hover .hero-star,
+.star-button:focus-visible .hero-star { filter: drop-shadow(0 0 7px currentColor); }
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 650ms ease, transform 650ms ease;
+}
+.scroll-reveal.is-visible { opacity: 1; transform: none; }
+.project-snapshot { overflow: hidden; }
+.project-snapshot img { transition: transform 350ms ease; }
+.project-snapshot:hover img,
+.project-snapshot:focus-visible img { transform: scale(1.025); }
+.button { transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease; }
+.button:hover { box-shadow: 0 4px 16px rgb(0 0 0 / 12%); }
+.navigation.is-open { animation: arrive 220ms ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .scroll-reveal { opacity: 1; transform: none; }
+}
