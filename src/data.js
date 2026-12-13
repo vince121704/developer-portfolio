@@ -16,7 +16,7 @@ export const skills = [
   },
   {
     name: "Currently learning",
-    items: ["Supabase", "MySQL", "Flutter", "UI/UX design"],
+    items: ["MySQL", "Flutter", "Dart", "NoSQL"],
   },
 ];
 export const projects = [
