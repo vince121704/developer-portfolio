@@ -1,72 +1,78 @@
-# Vince Andrew Lacuesta — Developer Portfolio
+# Portfolio Code Explanation
 
-A simple student portfolio built for the WEBPROG midterm with React, Vite, and Tailwind CSS.
+This portfolio is a React single-page application. Vite handles JSX and bundles the files, while Tailwind CSS and a custom stylesheet handle the layout and colors.
 
-- Live: https://vince121704.github.io/developer-portfolio/
-- Repository: https://github.com/vince121704/developer-portfolio
+## How the page is put together
 
-## Run locally
+`index.html` contains the root element. In `src/main.jsx`, `createRoot()` connects React to that element and renders `App` inside `React.StrictMode`.
 
-Use Node.js 22. Install pnpm 11.25.0 with `npm install -g pnpm@11.25.0`, then:
+`src/App.jsx` brings the page sections together:
 
-```sh
-pnpm install --frozen-lockfile
-pnpm dev
+- `Navbar` contains the navigation links, mobile menu, and theme button.
+- `Hero` contains the introduction and the link to the projects section.
+- `Projects` shows the project screenshots, descriptions, technology tags, and links.
+- `About` contains the background information and skills.
+- `Contact` shows the school email, GitHub, and LinkedIn links.
+- `Footer` contains the vxnce text and the back-to-top link.
+
+Each section is a separate component in `src/components/`, so the page is easier to follow and edit.
+
+## Dark and light mode
+
+The page starts in dark mode when there is no saved preference. A script in `index.html` checks `localStorage` before React renders. If the saved value is `light`, it sets the page to light mode; otherwise, it uses dark mode.
+
+`App.jsx` keeps the current theme in `useState`. It passes `theme` and `onToggleTheme` to `Navbar`. The navbar receives them through destructured props:
+
+```jsx
+function Navbar({ theme, onToggleTheme })
 ```
 
-Open the URL printed by Vite, including `/developer-portfolio/`.
+Clicking the theme button changes the state. A `useEffect` with `[theme]` as its dependency updates the HTML element's `data-theme` attribute and saves the value in `localStorage`. The saved choice stays after a refresh. Storage access is wrapped in `try/catch`, so the page still works if storage is unavailable.
 
-```sh
-pnpm build
-pnpm preview
+## Project and skill data
+
+`src/data.js` stores the profile information, skills, and projects. Projects and skills are arrays of objects instead of repeated JSX.
+
+`Projects.jsx` uses `.map()` to create a `Project` component for each search result:
+
+```jsx
+filtered.map((project) => (
+  <Project key={project.id} project={project} />
+))
 ```
 
-## Implementation
+The project ID is the unique key. `Project({ project })` receives the object through props, then destructures the title, description, tags, and links. The tags also use `.map()` with a key for each item. `About.jsx` follows the same pattern for the skill groups and their lists.
 
-`src/main.jsx` mounts the app. `src/App.jsx` composes the page and owns the theme. Navbar, Hero, Projects, About, Contact, and Footer live in `src/components/`. Projects, skills, and navigation entries use object arrays, `.map()`, stable keys, and destructured props.
+## Project search
 
-`App.jsx` uses `useState` and `useEffect` to update the theme and persist it in localStorage. The small initializer in `index.html` restores the saved preference before React renders, defaulting to dark when no choice has been saved. Storage failures are handled so theme switching still works.
+`Projects.jsx` stores the search text in a `query` state variable. The input is controlled: its `value` comes from `query`, and `onChange` updates that state.
 
-`Projects.jsx` uses a controlled search input and `useMemo` to search project titles, descriptions, and technology tags. A clear-search action handles empty results. Extra project details were removed; technology tags list only the languages and frameworks used.
+`useMemo` filters the projects whenever `query` changes. It checks the title, description, and technology tags. Both the project text and the query are converted to lowercase, so capitalization does not affect the search. `trim()` removes extra spaces from the ends of the query.
 
-`Navbar.jsx` uses state for the mobile menu. Anchor links provide section navigation without requiring server-side routing. `Contact.jsx` maps a list of direct school-email, GitHub, and LinkedIn links. The email link opens the visitor’s email app; there is no contact-form backend.
+If nothing matches, the page shows a message and a Clear search button. That button sets the query back to an empty string, which shows all projects again.
 
-Tailwind is integrated with `@tailwindcss/vite` and `@import 'tailwindcss'`. Utility classes handle shared flex, spacing, wrapping, and screen-reader-only labels. Custom CSS supplies the visual system, responsive compositions, and theme tokens. The page uses Arial; the remaining icons come from Lucide. The project panels use actual screenshots captured from the live sites. Re-capture with `node scripts/capture-projects.mjs` (Microsoft Edge required); provenance is stored in `public/screenshots/sources.json`.
+## Navigation and mobile menu
 
-## Requirement map
+Navigation uses anchor links such as `#work`, `#about`, and `#contact`. These match the section IDs, so visitors can move around the page without a separate route for each section.
 
-| Requirement | Implementation |
-| --- | --- |
-| React + Vite + Tailwind | package.json, vite.config.js, src/styles.css |
-| Reusable components | src/components/ |
-| Arrays, maps, stable keys | src/data.js, Projects.jsx, About.jsx, Navbar.jsx |
-| Props destructuring | Navbar({ theme, onToggleTheme }), Project({ project }) |
-| Persistent theme | App.jsx and index.html |
-| Multiple interactions | Search, mobile menu |
-| Section navigation | #work, #about, #contact anchors |
-| USERDES / WEBPROG projects | Give & Take Bootstrap (Activity 4) and React implementation |
-| Responsive UI | Mobile, tablet, and desktop layouts; reduced-motion support |
-| Public hosting | GitHub Actions Pages workflow |
+`Navbar.jsx` uses an `open` state variable for the mobile menu. The menu button toggles it, and choosing a navigation link closes it. The conditional class controls whether the menu is visible. `aria-expanded` reflects the menu's current state.
 
-## Checks
+The navigation links come from an array and are rendered with `.map()`, using each section ID as the key.
 
-Browser tests cover contact links, default dark theme, search, empty results, theme persistence, mobile navigation, JavaScript errors, and horizontal overflow at 375px, 768px, and 1440px. Screenshots include both themes. Tests use a local Microsoft Edge installation; change `launchOptions.executablePath` in `playwright.config.js` for another OS or browser installation.
+## Contact links and screenshots
 
-```sh
-pnpm exec playwright test
-pnpm exec prettier --check src index.html vite.config.js playwright.config.js tests
-```
+`Contact.jsx` builds a list of links from the profile data and renders them with `.map()`. The school email uses `mailto:`, which opens an email application. GitHub and LinkedIn use HTTPS links and open in a new tab with `rel="noreferrer"`.
 
-## Deployment
+Project images are real screenshots in `public/screenshots/`. Their paths are built from each project's ID and `import.meta.env.BASE_URL`. The images have alt text, fixed width and height attributes, and lazy loading. Each screenshot links to the corresponding project website.
 
-Pushes to `main` run `.github/workflows/deploy.yml`. It installs the locked dependencies, builds `dist/`, uploads it, and deploys through GitHub Pages. The repository's Pages source must be **GitHub Actions**. Vite's base is `/developer-portfolio/`; update it if the repository name changes.
+## Styling and responsiveness
 
-The optional live GitHub API feature is not included; project content is bundled and remains available without API requests. `node_modules`, build output, and environment files are ignored.
+`src/styles.css` imports Tailwind CSS. Components use utilities such as `flex`, `gap-5`, and `sr-only`. The custom CSS defines the page width, project layout, buttons, and theme colors.
 
-## Update content
+CSS variables hold the colors. The `[data-theme="dark"]` selector changes those variables for dark mode, so components use the same styles in either theme.
 
-Edit `src/data.js` to update project descriptions, technology lists, and project links. Personal introduction copy is in Hero.jsx and About.jsx. The supplied school email and LinkedIn URL are stored in the profile object in src/data.js.
+On wider screens, each project has its screenshot beside its description. At widths of 700 pixels or less, the screenshot and description stack into one column, the navigation switches to a menu, and the skill groups stack. Focus styles and a skip-to-content link help with keyboard navigation.
 
-## Coursework demos
+## Vite configuration
 
-The five supplied activities are hosted under `public/activities/activity-1/` through `activity-5/`. Activity 4 is Userdes Bootstrap. These files preserve the supplied coursework, including its own styles and interactions; Bootstrap and Google Fonts resources need an internet connection. The Bootstrap demo simulates data in browser storage and has no live backend. Each activity has demo and source links in the portfolio. The Supabase Give & Take entry and GeoMaster are no longer listed. The navigation wordmark is `vxnce`.
+`vite.config.js` includes the React and Tailwind plugins. Its `base` value is `/developer-portfolio/`, which gives the generated asset URLs the correct prefix for the repository's GitHub Pages address.
