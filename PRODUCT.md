@@ -18,3 +18,6 @@ The user requested a simple school-project portfolio with casual wording. Avoid 
 The user further clarified that the design should look beginner-made: basic layout and controls with casual wording, while keeping the assignment features working.
 
 Optional project details were removed to simplify the page. Search and the mobile menu provide the two additional interactions. Project metadata uses dashes instead of middle dots; tags list languages and frameworks only.
+
+## Current visual direction
+The latest user request supersedes the earlier plain Arial design: use a simple Genshin-inspired navy/gold interface and Genshin’s font. Preserve the school-project scope and all prior content/removal decisions. Commit history should be consolidated with accurate descriptions and actual dates, with a local backup before rewriting main.

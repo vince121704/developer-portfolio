@@ -5,6 +5,11 @@ test("requested activities and navigation branding are present", async ({
   baseURL,
 }) => {
   await page.goto("");
+  expect(
+    await page.evaluate(
+      async () => (await document.fonts.load("16px Genshin")).length,
+    ),
+  ).toBeGreaterThan(0);
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(page.getByRole("link", { name: "vxnce home" })).toBeVisible();
   await expect(page.locator(".project-row")).toHaveCount(6);

@@ -67,7 +67,7 @@ Project images are real screenshots in `public/screenshots/`. Their paths are bu
 
 ## Styling and responsiveness
 
-`src/styles.css` imports Tailwind CSS. Components use utilities such as `flex`, `gap-5`, and `sr-only`. The custom CSS defines the page width, project layout, buttons, and theme colors.
+`src/styles.css` imports Tailwind CSS. Components use utilities such as `flex`, `gap-5`, and `sr-only`. The custom CSS defines the page width, project layout, buttons, and theme colors. A local `@font-face` loads a Latin WOFF2 subset of HYWenHei Extended, based on Genshin’s in-game font. The navy and gold palette, pale rounded buttons, and small SVG star give the page a simple Genshin-inspired theme. The star is decorative and hidden from screen readers.
 
 CSS variables hold the colors. The `[data-theme="dark"]` selector changes those variables for dark mode, so components use the same styles in either theme.
 

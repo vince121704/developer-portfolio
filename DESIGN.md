@@ -1,15 +1,11 @@
-# Beginner-style school portfolio
+# Simple Genshin-inspired portfolio
 
-The user wants a casual portfolio that looks like a beginner made it for school. Use Arial, normal text sizes, a muted header, basic underlined links, rectangular buttons, and a simple single-column project list. Desktop projects place a screenshot next to the description; on phones they stack. Do not add branding slogans, decorative artwork, animations, or duplicate featured previews.
+User direction: Genshin Impact theme and font, kept simple for a school portfolio. Preserve the casual introduction, all real project screenshots, minimal controls, and the centered single vxnce footer wordmark. Do not restore category buttons, project technology labels, or More info sections.
 
-The intro is centered and keeps the requested full name, IT251, Web Programming, SoCIT, and Asia Pacific College details. Descriptions use short, casual sentences. Preserve all six real project screenshots and the existing assignment features.
+Typography: locally bundled HYWenHei Extended, Latin/punctuation WOFF2 subset, normal weight. Source and supplied license are recorded in public/fonts/. The 17 KB web-font subset avoids loading the full CJK font. Font display uses swap. Body is 15px, h1 is 40px desktop/31px mobile, and section headings are 25px/23px.
 
-Content width: 960px. H1: 32px desktop, 28px mobile. Body: 16px. Border: 1px #bbbbbb. Main background: white. Header: #dbeafa. Text: #222222. Links: #174c9b. Dark theme uses #202020, #2b2b2b, #eeeeee, #cccccc, #686868, #a9ceff, and #2c3c50. Mobile breakpoint: 700px.
+Dark palette: background #1d2536, surface #273247, text #f0eade, secondary #bfc7d4, divider #49556b, gold #e2c794, header #252e41, pale button #e9dec6 with ink #354054. Light palette: parchment #f2eee5, surface #e8e2d5, ink #3c4353, muted #596173, borders #c7baa0, accent #79603c.
 
-Dark is the default, with a small persistent light/dark toggle retained at the user’s request to meet the rubric. Search, mobile navigation, keyboard focus, and actual live-site screenshots remain functional. Category buttons and copy-link controls are removed. Contact uses simple email, GitHub, and LinkedIn links. The styling is deliberately basic; functionality and readability must stay intact.
+Layout: 1040px maximum width, one project per row with a 350px screenshot on desktop, stacked below 700px. The small four-point star in Hero is authored SVG geometry, not a game logo. No background images, particle effects, animations, or duplicated featured project.
 
-Dark palette: background #171b21, surfaces #202630, text #e6e9ed, secondary text #acb5c0, borders #3a4553, links #a5c8f2, header #202832.
-
-Project rows have no More info section. Use dashes in metadata and simple language/framework tags.
-
-The footer has one bold vxnce wordmark centered across the content width, with Back to top on the right. Separate project technology labels are not displayed.
+Keep dark as the default and persist the user's optional light preference for the rubric. Search and mobile navigation provide the two extra interactions. Contact remains direct email, GitHub, and LinkedIn links. Preserve visible focus and real project screenshots.
